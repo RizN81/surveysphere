@@ -1,8 +1,12 @@
 import { StackNavigationProp } from '@react-navigation/stack';
 import LottieView from 'lottie-react-native';
 import React, { useEffect, useRef } from 'react';
-import { StyleSheet, View } from 'react-native';
-
+import { StyleSheet, Text, View } from 'react-native';
+import {
+  responsiveFontSize,
+  responsiveHeight,
+  responsiveWidth,
+} from 'react-native-responsive-dimensions';
 type Props = {
   navigation: StackNavigationProp<any, any>;
 };
@@ -27,6 +31,7 @@ export default function SplashScreen({ navigation }: Props) {
         loop={true}
         style={styles.animation}
       />
+      <Text style={styles.text}>Loading Please wait</Text>
     </View>
   );
 }
@@ -39,7 +44,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   animation: {
-    width: 200,
-    height: 200,
+    flex: 1,
+    width: responsiveHeight(100),
+    height: responsiveWidth(100),
+  },
+  text: {
+    position: 'absolute',
+    top: '50%',
+    left: '50%',
+    transform: [{ translateX: -80 }, { translateY: -10 }],
+    fontSize: responsiveFontSize(3),
+    fontWeight: 'bold',
+    color: '#fff',
+    backgroundColor: 'transparent',
   },
 });
