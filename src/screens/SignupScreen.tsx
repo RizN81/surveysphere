@@ -3,15 +3,10 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import LottieView from 'lottie-react-native';
 import React, { useState } from 'react';
-import {
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { Button, TextInput } from 'react-native-paper';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import { commonStyles } from '../styles/commonStyles';
 import { RootStackParamList } from '../types/types';
 type Props = NativeStackScreenProps<RootStackParamList, 'Signup'>;
 export default function SignupScreen({ navigation }: Props) {
@@ -21,21 +16,21 @@ export default function SignupScreen({ navigation }: Props) {
   const [confirmPassword, setConfirmPassword] = useState('');
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView contentContainerStyle={commonStyles.container}>
       <LottieView
         source={require('../../assets/loginsignup.json')}
         autoPlay
         loop
-        style={{ height: 200, alignSelf: 'center', marginBottom: 20 }}
+        style={commonStyles.lottieView}
       />
-      <Text style={styles.title}>Create Account</Text>
+      <Text style={commonStyles.title}>Create Account</Text>
 
       <TextInput
         label="Full Name"
         value={name}
         onChangeText={setName}
         left={<TextInput.Icon icon="account" />}
-        style={styles.input}
+        style={commonStyles.input}
       />
 
       <TextInput
@@ -43,7 +38,7 @@ export default function SignupScreen({ navigation }: Props) {
         value={email}
         onChangeText={setEmail}
         left={<TextInput.Icon icon="email" />}
-        style={styles.input}
+        style={commonStyles.input}
       />
 
       <TextInput
@@ -52,7 +47,7 @@ export default function SignupScreen({ navigation }: Props) {
         onChangeText={setPassword}
         secureTextEntry
         left={<TextInput.Icon icon="lock" />}
-        style={styles.input}
+        style={commonStyles.input}
       />
 
       <TextInput
@@ -61,34 +56,31 @@ export default function SignupScreen({ navigation }: Props) {
         onChangeText={setConfirmPassword}
         secureTextEntry
         left={<TextInput.Icon icon="lock-check" />}
-        style={styles.input}
+        style={commonStyles.input}
       />
 
-      <Button mode="contained" style={styles.signupButton}>
+      <Button mode="contained" style={commonStyles.signupButton}>
         Sign Up
       </Button>
 
-      <Text style={styles.orText}>Or connect using</Text>
-      <View style={styles.socialButtons}>
-        <Icon.Button
-          name="facebook"
-          backgroundColor="#3b5998"
+      <Text style={commonStyles.orText}>Or connect using</Text>
+      <View style={commonStyles.socialButtons}>
+        <TouchableOpacity
+          style={[commonStyles.socialIcon, commonStyles.fbiconColor]}
           onPress={() => {}}
-        />
-        <Icon.Button
-          name="google"
-          backgroundColor="#db4437"
-          onPress={() => {}}
-        />
-        <Icon.Button
-          name="twitter"
-          backgroundColor="#1da1f2"
-          onPress={() => {}}
-        />
+        >
+          <Icon name="facebook" size={20} color="white" />
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={[commonStyles.socialIcon, commonStyles.googleIconColor]}
+        >
+          <Icon name="google" size={20} color="white" />
+        </TouchableOpacity>
       </View>
 
       <TouchableOpacity onPress={() => navigation.navigate('Login')}>
-        <Text style={styles.loginText}>
+        <Text style={commonStyles.loginText}>
           Already have an account?{' '}
           <Text style={{ color: '#3b82f6' }}>Login</Text>
         </Text>
@@ -96,18 +88,3 @@ export default function SignupScreen({ navigation }: Props) {
     </ScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { padding: 20, flexGrow: 1, justifyContent: 'center' },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 20,
-    textAlign: 'center',
-  },
-  input: { marginBottom: 15, backgroundColor: 'white' },
-  signupButton: { marginVertical: 10, borderRadius: 10 },
-  orText: { textAlign: 'center', marginVertical: 10, fontWeight: 'bold' },
-  socialButtons: { flexDirection: 'row', justifyContent: 'center', gap: 10 },
-  loginText: { textAlign: 'center', marginTop: 20 },
-});
