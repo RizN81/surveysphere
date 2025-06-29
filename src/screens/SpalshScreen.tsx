@@ -16,7 +16,7 @@ export default function SplashScreen({ navigation }: Props) {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      navigation.replace('Home');
+      navigation.replace('Welcome');
     }, 5000);
 
     return () => clearTimeout(timer);
