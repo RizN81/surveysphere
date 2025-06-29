@@ -1,5 +1,3 @@
-// styles/commonStyles.ts
-
 import { StyleSheet } from 'react-native';
 import {
   responsiveFontSize,

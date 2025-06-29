@@ -10,6 +10,7 @@ import {
   responsiveHeight,
   responsiveWidth,
 } from 'react-native-responsive-dimensions';
+import { Messages } from '../constants/Messages';
 import { RootStackParamList } from '../types/types';
 type Props = NativeStackScreenProps<RootStackParamList, 'Welcome'>;
 export default function WelcomeScreen({ navigation }: Props) {
@@ -21,8 +22,8 @@ export default function WelcomeScreen({ navigation }: Props) {
         loop
         style={styles.lottieView}
       />
-      <Text style={styles.title}>Welcome to Surevey Sphere</Text>
-      <Text style={styles.subtitle}>Better & brighter than before.</Text>
+      <Text style={styles.title}>{Messages.WELCOME}</Text>
+      <Text style={styles.subtitle}>{Messages.TAGLINE}</Text>
 
       <Button
         mode="contained"

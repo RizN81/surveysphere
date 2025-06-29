@@ -1,16 +1,45 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+import { useFocusEffect } from '@react-navigation/native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import LottieView from 'lottie-react-native';
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { BackHandler, Text, TouchableOpacity, View } from 'react-native';
 import { Button, TextInput } from 'react-native-paper';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import { useModal } from '../components/Modal/ModalService';
+import { Messages } from '../constants/Messages';
 import { commonStyles } from '../styles/commonStyles';
 import { RootStackParamList } from '../types/types';
 type Props = NativeStackScreenProps<RootStackParamList, 'Login'>;
 export default function LoginScreen({ navigation }: Props) {
   const [email, setEmail] = React.useState('');
   const [password, setPassword] = React.useState('');
+  const { showModal } = useModal();
+  useFocusEffect(
+    React.useCallback(() => {
+      const onBackPress = () => {
+        showConfirmDialog();
+        return true;
+      };
 
+      const backHandler = BackHandler.addEventListener(
+        'hardwareBackPress',
+        onBackPress,
+      );
+      return () => backHandler.remove();
+    }, []),
+  );
+  const showConfirmDialog = () => {
+    showModal({
+      title: 'Leaving ?',
+      message: 'Are you sure you want to exit?',
+      confirmText: 'Yes, Please',
+      cancelText: 'Nope',
+      onConfirm: () => {
+        BackHandler.exitApp();
+      },
+    });
+  };
   return (
     <View style={commonStyles.container}>
       <LottieView
@@ -19,7 +48,7 @@ export default function LoginScreen({ navigation }: Props) {
         loop
         style={commonStyles.lottieView}
       />
-      <Text style={commonStyles.title}>Welcome to Survey Sphere</Text>
+      <Text style={commonStyles.title}>{Messages.WELCOME}</Text>
       <TextInput
         label="Email"
         value={email}
