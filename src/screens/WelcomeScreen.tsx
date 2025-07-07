@@ -27,14 +27,20 @@ export default function WelcomeScreen({ navigation }: Props) {
 
       <Button
         mode="contained"
+        buttonColor="#DEA193"
+        rippleColor="white"
         style={styles.loginButton}
+        labelStyle={styles.buttonText}
         onPress={() => navigation.navigate('Login')}
       >
         Login
       </Button>
       <Button
-        mode="outlined"
+        // buttonColor="#DEA193"
+        rippleColor="white"
         style={styles.signupButton}
+        labelStyle={styles.buttonText}
+        textColor="#DEA193"
         onPress={() => navigation.navigate('Signup')}
       >
         Sign Up
@@ -57,16 +63,28 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontSize: responsiveFontSize(2.5),
-    color: '#888',
-    marginBottom: 30,
+    color: '#000000',
+    marginTop: 10,
+    marginBottom: 40,
+    paddingHorizontal: 15,
+    textAlign: 'center',
+    width: responsiveWidth(100),
   },
   loginButton: {
-    width: responsiveWidth(50),
+    width: responsiveWidth(70),
     padding: 5,
     borderRadius: 10,
     marginBottom: 10,
   },
-  signupButton: { width: responsiveWidth(50), padding: 5, borderRadius: 10 },
+  buttonText: {
+    fontSize: responsiveFontSize(2.4),
+  },
+
+  signupButton: {
+    width: responsiveWidth(70),
+    padding: 5,
+    borderRadius: 10,
+  },
   lottieView: {
     height: responsiveHeight(30),
     width: responsiveWidth(50),
