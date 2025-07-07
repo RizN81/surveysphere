@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet } from 'react-native';
 import { Button, Dialog, Portal, Text } from 'react-native-paper';
-import { LEGAL_TEXT } from '../../constants/legal.constants';
+import { LEGAL_TEXT } from '../../constants/Legal.constants';
 
 interface DisclaimerModalProps {
   visible: boolean;
@@ -17,6 +17,7 @@ const DisclaimerModal: React.FC<DisclaimerModalProps> = ({
   return (
     <Portal>
       <Dialog visible={visible} onDismiss={onDecline}>
+        {/* <Dialog.Icon icon="alert" theme={{ colors: { primary: 'green' } }} /> */}
         <Dialog.Title>{LEGAL_TEXT.disclaimer.title}</Dialog.Title>
         <Dialog.ScrollArea>
           <Text variant="bodyMedium" style={styles.message}>
@@ -36,7 +37,9 @@ export default DisclaimerModal;
 
 const styles = StyleSheet.create({
   message: {
-    paddingHorizontal: 24,
-    paddingVertical: 8,
+    paddingHorizontal: 5,
+    paddingVertical: 5,
+    marginVertical: 5,
+    textAlign: 'justify',
   },
 });
