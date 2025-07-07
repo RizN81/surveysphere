@@ -36,18 +36,18 @@ export const commonStyles = StyleSheet.create({
   },
 
   title: {
-    fontSize: responsiveFontSize(3),
-    fontWeight: 'bold',
     textAlign: 'center',
+    fontSize: responsiveFontSize(3.5),
+    fontWeight: 'bold',
     marginBottom: 10,
-    color: '#222',
   },
 
   subtitle: {
-    fontSize: responsiveFontSize(2.2),
     textAlign: 'center',
-    color: '#888',
-    marginBottom: 20,
+    fontSize: responsiveFontSize(2.0),
+    color: '#000000',
+    marginTop: 10,
+    marginBottom: 40,
   },
 
   input: {
@@ -64,7 +64,7 @@ export const commonStyles = StyleSheet.create({
   },
 
   buttonText: {
-    fontSize: responsiveFontSize(2),
+    fontSize: responsiveFontSize(2.4),
     fontWeight: 'bold',
     color: '#fff',
     textAlign: 'center',
@@ -107,10 +107,27 @@ export const commonStyles = StyleSheet.create({
     fontWeight: '500',
     marginVertical: 10,
   },
-  signupButton: { marginVertical: 10, borderRadius: 10 },
+  loginButton: {
+    marginVertical: 10,
+    borderRadius: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5,
+  },
+
+  signupButton: {
+    marginVertical: 10,
+    borderRadius: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5,
+  },
   loginText: { textAlign: 'center', marginTop: 20 },
   forgot: { textAlign: 'right', marginBottom: 10, color: '#3b82f6' },
-  loginButton: { marginVertical: 10, borderRadius: 10 },
   signupText: { textAlign: 'center', marginTop: 20 },
   textStyle: { color: '#3b82f6' },
 });

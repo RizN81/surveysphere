@@ -169,7 +169,9 @@ export default function SignupScreen({ navigation }: Props) {
       />
 
       <Button
-        mode="contained"
+        mode="elevated"
+        buttonColor="#DEA193"
+        textColor="#FFFFFF"
         style={commonStyles.signupButton}
         onPress={handleSignup}
         loading={loading}

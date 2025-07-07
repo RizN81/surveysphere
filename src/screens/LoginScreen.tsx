@@ -83,7 +83,13 @@ export default function LoginScreen({ navigation }: Props) {
         <TouchableOpacity>
           <Text style={commonStyles.forgot}>Forgot Password?</Text>
         </TouchableOpacity>
-        <Button mode="contained" style={commonStyles.loginButton}>
+        <Button
+          mode="elevated"
+          buttonColor="#DEA193"
+          textColor="#694C45"
+          labelStyle={commonStyles.buttonText}
+          style={commonStyles.loginButton}
+        >
           Login
         </Button>
 
