@@ -3,7 +3,18 @@ import { User } from '../../common/interfaces/User';
 import ToastService from '../../components/Toast/ToastService';
 import { AppSettings } from '../../utility/AppSettings';
 import { UserProfile } from '../../utility/UserProfile';
-export class LoginUtils {
+
+/**
+ * Utility class for handling login-related operations.
+ *
+ * Methods:
+ * - checkDisclaimerAccepted: Checks if the user has accepted the disclaimer.
+ * - handleDisclaimerAccept: Sets the disclaimer acceptance status.
+ * - validateLoginForm: Validates the login form fields.
+ * - handleLogin: Handles user login with email and password.
+ * - handleGoogleLogin: Handles user login via Google.
+ * - handleFacebookLogin: Handles user login via Facebook.
+ */ export class LoginUtils {
   static checkDisclaimerAccepted = async () => {
     const accepted = Boolean(await AppSettings.isDisclaimerAccepted());
     return accepted;
