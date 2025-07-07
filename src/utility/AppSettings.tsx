@@ -1,4 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+/**
+ * A utility class for managing application settings related to disclaimer acceptance, etc.
+ * Provides methods to check and set the disclaimer acceptance status using AsyncStorage.
+ */
 export class AppSettings {
   static DISCLAIMER_ACCEPTED = 'disclaimerAccepted';
   /**

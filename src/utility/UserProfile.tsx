@@ -1,5 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { User } from '../common/interfaces/User';
+/**
+ * The UserProfile class provides methods to manage user data in persistent storage.
+ * It allows saving, retrieving, and clearing the current user, as well as checking
+ * if a user is logged in. Utilizes AsyncStorage for data persistence.
+ */
 export class UserProfile {
   private static CURRENT_USER = 'ssp_currentUser';
   /**
