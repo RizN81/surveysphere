@@ -6,4 +6,6 @@ export type RootStackParamList = {
   About: undefined;
   Splash: undefined;
   Profile: undefined;
+  Attribution: undefined;
+  TermsAndConditionsPage: undefined;
 };

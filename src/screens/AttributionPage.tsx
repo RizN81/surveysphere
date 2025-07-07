@@ -1,0 +1,107 @@
+import React from 'react';
+import { Linking, ScrollView, StyleSheet } from 'react-native';
+import { Card, Text } from 'react-native-paper';
+import { AttributionText } from '../constants/Messages';
+
+const AttributionPage = () => {
+  const openURL = (url: string) => Linking.openURL(url);
+
+  return (
+    <ScrollView contentContainerStyle={styles.container}>
+      <Text variant="titleLarge" style={styles.pageTitle}>
+        {AttributionText.pageTitle}
+      </Text>
+
+      <Text variant="bodyMedium" style={styles.introText}>
+        {AttributionText.intro}
+      </Text>
+
+      <Card style={styles.card}>
+        <Card.Content>
+          <Text variant="titleLarge" style={styles.cardTitle}>
+            {AttributionText.sources.title}
+          </Text>
+          <Text variant="bodyMedium">
+            {AttributionText.sources.description}:{' '}
+            {/* <Text
+              style={{ color: 'blue' }}
+              onPress={() => openURL(AttributionText.sources.links.surveyMonkey.url)}
+            >
+             {AttributionText.sources.links.surveyMonkey.name}
+            </Text>{' '}
+            and{' '}
+            <Text
+              style={{ color: 'blue' }}
+              onPress={() => openURL(AttributionText.sources.links.googleForms.url)}
+            >
+              {AttributionText.sources.links.googleForms.name}
+            </Text>
+            . */}
+          </Text>
+        </Card.Content>
+      </Card>
+
+      <Card style={styles.card}>
+        <Card.Content>
+          <Text variant="titleLarge" style={styles.cardTitle}>
+            {AttributionText.aiContent.title}
+          </Text>
+          <Text variant="bodyMedium">
+            {AttributionText.aiContent.description}
+          </Text>
+        </Card.Content>
+      </Card>
+
+      <Card style={styles.card}>
+        <Card.Content>
+          <Text variant="titleLarge" style={styles.cardTitle}>
+            {AttributionText.userContent.title}
+          </Text>
+          <Text variant="bodyMedium">
+            AttributionText.userContent.description{' '}
+            <Text
+              style={styles.link}
+              onPress={() => openURL(AttributionText.userContent.contactEmail)}
+            >
+              contact us
+            </Text>
+            .
+          </Text>
+        </Card.Content>
+      </Card>
+
+      <Text variant="bodyMedium" style={styles.footerText}>
+        {AttributionText.lastUpdated}
+      </Text>
+    </ScrollView>
+  );
+};
+
+export default AttributionPage;
+const styles = StyleSheet.create({
+  container: {
+    padding: 20,
+  },
+  pageTitle: {
+    fontSize: 24,
+    marginBottom: 20,
+  },
+  introText: {
+    marginBottom: 10,
+  },
+  card: {
+    marginVertical: 10,
+  },
+  cardTitle: {
+    marginBottom: 5,
+  },
+  link: {
+    color: 'blue',
+    textDecorationLine: 'underline',
+  },
+  footerText: {
+    marginTop: 30,
+    fontSize: 12,
+    color: 'gray',
+  },
+});

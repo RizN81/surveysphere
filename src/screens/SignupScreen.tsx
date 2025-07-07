@@ -1,4 +1,3 @@
-// screens/SignupScreen.tsx
 
 import { useFocusEffect } from '@react-navigation/native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
