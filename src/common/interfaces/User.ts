@@ -4,3 +4,10 @@ export interface User {
   displayName: string | null;
   name?: string;
 }
+
+export interface SignupData {
+  name: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+}
