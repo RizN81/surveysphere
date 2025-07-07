@@ -18,6 +18,7 @@ export default function LoginScreen({ navigation }: Props) {
   const [password, setPassword] = React.useState('');
   const { showModal } = useModal();
   const [showDisclaimer, setShowDisclaimer] = useState(false);
+  const [loading, setLoading] = useState(false);
   useFocusEffect(
     React.useCallback(() => {
       const onBackPress = () => {
@@ -44,6 +45,17 @@ export default function LoginScreen({ navigation }: Props) {
     setShowDisclaimer(false);
   };
 
+  const handleLoginPress = async () => {
+    if (!LoginUtils.validateLoginForm(email, password)) return;
+
+    setLoading(true);
+    await LoginUtils.handleLogin(
+      email,
+      password,
+      () => navigation.replace('Home'),
+      () => setLoading(false),
+    );
+  };
   const showConfirmDialog = () => {
     showModal({
       title: 'Leaving ?',
@@ -87,10 +99,13 @@ export default function LoginScreen({ navigation }: Props) {
           mode="elevated"
           buttonColor="#DEA193"
           textColor="#694C45"
+          onPress={handleLoginPress}
           labelStyle={commonStyles.buttonText}
           style={commonStyles.loginButton}
+          loading={loading}
+          disabled={loading}
         >
-          Login
+          {loading ? 'Logging in...' : 'Login'}
         </Button>
 
         <Text style={commonStyles.orText}>Or connect using</Text>

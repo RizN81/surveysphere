@@ -1,7 +1,8 @@
 import auth from '@react-native-firebase/auth';
 import firestore from '@react-native-firebase/firestore';
-import { SignupData } from '../../common/interfaces/User';
+import { SignupData, User } from '../../common/interfaces/User';
 import ToastService from '../../components/Toast/ToastService';
+import { UserProfile } from '../../utility/UserProfile';
 export class SignupUtils {
   static handleUserSignup = async (
     { name, email, password }: SignupData,
@@ -25,6 +26,8 @@ export class SignupUtils {
       });
 
       ToastService.success('Success', 'Account created successfully!');
+      const user = (await auth().currentUser) as User;
+      if (user) await UserProfile.saveUser(user);
       onSuccess();
     } catch (error: any) {
       let errorMessage = 'An error occurred during signup';
