@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "727921090579",
+    "project_id": "surveysphere-f51a0",
+    "storage_bucket": "surveysphere-f51a0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:727921090579:android:5df89d42a9e692d00bdfe6",
+        "android_client_info": {
+          "package_name": "com.survey.sphere.rk"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD9yrFJlADxClywE_AFTYN6VHTnb4hsOJE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
