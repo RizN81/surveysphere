@@ -12,10 +12,11 @@ export default function SplashScreen({ navigation }: SplashProps) {
     const timer = setTimeout(() => {
       UserProfile.isLoggedIn().then(isLoggedIn => {
         if (!isLoggedIn) {
-          navigation.replace('Welcome');
+          // navigation.replace('Welcome');
         } else {
-          navigation.replace('Home');
+          // navigation.replace('Home');
         }
+        navigation.replace('Welcome');
       });
     }, 5000);
 

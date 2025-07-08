@@ -40,6 +40,7 @@ const AppNavigator: React.FC = () => {
       <ModalContextProvider>
         <StatusBar hidden={true} />
         <Stack.Navigator
+          key={user ? 'authenticated' : 'unauthenticated'}
           initialRouteName={user ? 'Home' : 'Splash'}
           screenOptions={{ headerShown: false }}
         >
