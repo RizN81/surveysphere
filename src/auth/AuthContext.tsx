@@ -1,8 +1,8 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
 import auth, { FirebaseAuthTypes } from '@react-native-firebase/auth';
-import firestore from '@react-native-firebase/firestore';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import { AuthContextType } from '../common/interfaces/AuthContextType';
 import { User } from '../common/interfaces/User';
+import { UserService } from '../services/User.service';
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
@@ -24,25 +24,24 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   const getUserData = async (firebaseUser: FirebaseAuthTypes.User) => {
     try {
-      const userDoc = await firestore()
-        .collection('users')
-        .doc(firebaseUser.uid)
-        .get();
-
-      const userData = userDoc.data();
-
-      return {
-        uid: firebaseUser.uid,
-        email: firebaseUser.email,
-        displayName: firebaseUser.displayName,
-        name: userData?.name || firebaseUser.displayName,
-      };
+      try {
+        const currentUser = await UserService.getOrCreateUser(firebaseUser);
+        setUser(currentUser);
+        return user;
+      } catch (error) {
+        console.error('Error getting or creating user:', error);
+        return {
+          uid: firebaseUser.uid,
+          email: firebaseUser.email,
+          name: firebaseUser.displayName ?? '',
+        };
+      }
     } catch (error) {
       console.error('Error fetching user data:', error);
       return {
         uid: firebaseUser.uid,
         email: firebaseUser.email,
-        displayName: firebaseUser.displayName,
+        displayName: firebaseUser.displayName ?? '',
       };
     }
   };

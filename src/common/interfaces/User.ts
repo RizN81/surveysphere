@@ -4,6 +4,7 @@ export interface User {
   displayName: string | null;
   name?: string;
   photoURL?: string;
+  createdAt?: Date;
 }
 
 export interface SignupData {
