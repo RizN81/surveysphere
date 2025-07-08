@@ -8,7 +8,6 @@ export class UserService {
   ): Promise<User> {
     const userRef = firestore().collection('users').doc(firebaseUser.uid);
     const userDoc = await userRef.get();
-    console.log(userDoc);
     if (!userDoc.exists()) {
       // Create new user record
       const newUser: User = {
@@ -18,7 +17,6 @@ export class UserService {
         email: firebaseUser.email ?? '',
         createdAt: firestore.FieldValue.serverTimestamp() as any,
       };
-
       await userRef.set(newUser);
       return newUser;
     } else {

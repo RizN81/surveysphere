@@ -68,9 +68,8 @@ export default function LoginScreen({ navigation }: LoginProps) {
   const handleGoogleLogin = async () => {
     setLoading(true);
     const result = await LoginUtils.handleGoogleLogin();
-    console.log('Google Login ', result);
     if (result) {
-      // navigation.navigate('Login');
+      navigation.navigate('Home');
     }
     setLoading(false);
   };

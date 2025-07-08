@@ -85,7 +85,6 @@ import { UserProfile } from '../../utility/UserProfile';
       await UserProfile.saveUser(user);
       ToastService.success('Success', 'Logged in with Google!');
       return true;
-      // navigation.replace('Home');
     } catch (error: any) {
       console.error('Google Login Error:', error);
       ToastService.error(

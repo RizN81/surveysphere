@@ -27,7 +27,6 @@ export const GoogleAuthService = {
         googleCredential,
       );
 
-      // Optional: Save to AsyncStorage
       const user = userCredential.user;
       return {
         uid: user.uid,
