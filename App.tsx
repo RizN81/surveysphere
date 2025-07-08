@@ -47,7 +47,6 @@ const AppNavigator: React.FC = () => {
             // User is authenticated - show main app screens
             <>
               <Stack.Screen name="Home" component={HomeScreen} />
-              <Stack.Screen name="Welcome" component={WelcomeScreen} />
               {/* Add other authenticated screens here */}
             </>
           ) : (
