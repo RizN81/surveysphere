@@ -119,11 +119,6 @@ const AppNavigator: React.FC = () => {
             // User is authenticated - show main app screens
             <>
               <Stack.Screen name="Main" component={AuthenticatedNavigator} />
-              {/* <Stack.Screen name="Home" component={HomeScreen} />
-              <Stack.Screen name="About" component={AboutScreen} />
-              <Stack.Screen name="Profile" component={ProfileScreen} />
-              <Stack.Screen name="Settings" component={SettingsScreen} />
-              <Stack.Screen name="Form" component={FormScreen} /> */}
             </>
           ) : (
             // User is not authenticated - show auth flow screens

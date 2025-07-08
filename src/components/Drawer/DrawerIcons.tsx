@@ -1,4 +1,6 @@
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+
 interface IconProps {
   color: string;
   size: number;
@@ -16,7 +18,7 @@ export const BookmarkIcon = ({ color, size }: IconProps) => (
 );
 
 export const SettingsIcon = ({ color, size }: IconProps) => (
-  <MaterialCommunityIcons name="settings-outline" color={color} size={size} />
+  <Ionicons name="settings-outline" color={color} size={size} />
 );
 
 export const SupportIcon = ({ color, size }: IconProps) => (

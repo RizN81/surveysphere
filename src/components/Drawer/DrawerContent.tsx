@@ -3,7 +3,7 @@ import {
   DrawerContentScrollView,
   DrawerItem,
 } from '@react-navigation/drawer';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import {
   Avatar,
@@ -13,6 +13,8 @@ import {
   TouchableRipple,
   useTheme,
 } from 'react-native-paper';
+import { User } from '../../common/interfaces/User';
+import { UserProfile } from '../../utility/UserProfile';
 import {
   HomeIcon,
   ProfileIcon,
@@ -24,35 +26,41 @@ import {
 export const DrawerContent = (props: DrawerContentComponentProps) => {
   const theme = useTheme();
   const [isDarkTheme, setIsDarkTheme] = React.useState(false);
-
+  const [user, setUser] = useState<User | null>(null);
   const toggleTheme = () => {
     setIsDarkTheme(!isDarkTheme);
   };
+  useEffect(() => {
+    const getUserDetails = async () => {
+      setUser(await UserProfile.getUser());
+    };
+    getUserDetails();
+  }, []);
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={styles.drawerContent}>
       <DrawerContentScrollView {...props}>
         <View style={styles.drawerContent}>
           {/* User Profile Section */}
           <View style={styles.userInfoSection}>
-            <View style={{ flexDirection: 'row', marginTop: 15 }}>
+            <View style={styles.drawerView}>
               <Avatar.Image
                 source={{
-                  uri: 'https://api.adorable.io/avatars/50/abott@adorable.png',
+                  uri: user?.photoURL,
                 }}
                 size={50}
               />
-              <View style={{ marginLeft: 15, flexDirection: 'column' }}>
+              <View style={styles.drawerViewSec}>
                 <Text variant="titleLarge" style={styles.title}>
-                  John Doe
+                  {user?.displayName ?? user?.name ?? ''}
                 </Text>
                 <Text variant="bodySmall" style={styles.caption}>
-                  john.doe@email.com
+                  {user?.email}
                 </Text>
               </View>
             </View>
 
-            <View style={styles.row}>
+            {/* <View style={styles.row}>
               <View style={styles.section}>
                 <Text
                   variant="bodyMedium"
@@ -75,7 +83,7 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
                   Followers
                 </Text>
               </View>
-            </View>
+            </View> */}
           </View>
 
           {/* Navigation Items */}
@@ -134,6 +142,8 @@ const styles = StyleSheet.create({
   drawerContent: {
     flex: 1,
   },
+  drawerView: { flexDirection: 'row', marginTop: 15 },
+  drawerViewSec: { marginLeft: 15, flexDirection: 'column' },
   userInfoSection: {
     paddingLeft: 20,
   },
