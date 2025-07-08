@@ -1,14 +1,11 @@
-import { StackNavigationProp } from '@react-navigation/stack';
 import LottieView from 'lottie-react-native';
 import React, { useEffect, useRef } from 'react';
 import { Text, View } from 'react-native';
 import { welcomeStyles } from '../styles/commonStyles';
+import { SplashProps } from '../types/Props';
 import { UserProfile } from '../utility/UserProfile';
-type Props = {
-  navigation: StackNavigationProp<any, any>;
-};
 
-export default function SplashScreen({ navigation }: Props) {
+export default function SplashScreen({ navigation }: SplashProps) {
   const animationRef = useRef<React.ComponentRef<typeof LottieView>>(null);
 
   useEffect(() => {

@@ -32,6 +32,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     async (firebaseUser: FirebaseAuthTypes.User) => {
       try {
         const currentUser = await UserService.getOrCreateUser(firebaseUser);
+        console.log('[AppNavigator] user:', currentUser);
         setUser(currentUser);
       } catch (error) {
         console.error('Error getting or creating user:', error);
@@ -65,6 +66,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   useEffect(() => {
     const unsubscribe = auth().onAuthStateChanged(async firebaseUser => {
+      console.log('[AuthProvider] Firebase user changed:', firebaseUser);
       if (firebaseUser) {
         const userData = await getUserData(firebaseUser);
         setUser(userData ?? null);

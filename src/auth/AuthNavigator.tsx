@@ -1,14 +1,10 @@
-import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { View, ActivityIndicator, StyleSheet } from 'react-native';
-import { useAuth } from './AuthContext';
+import React from 'react';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import LoginScreen from '../screens/LoginScreen';
 import SignupScreen from '../screens/SignupScreen';
 import { RootStackParamList } from '../types/types';
-
-// Import your main app screens here
-// import HomeScreen from './HomeScreen';
-// import ProfileScreen from './ProfileScreen';
+import { useAuth } from './AuthContext';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
