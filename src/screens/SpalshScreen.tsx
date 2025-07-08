@@ -1,27 +1,26 @@
 import LottieView from 'lottie-react-native';
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import { Text, View } from 'react-native';
 import { welcomeStyles } from '../styles/commonStyles';
 import { SplashProps } from '../types/Props';
-import { UserProfile } from '../utility/UserProfile';
 
 export default function SplashScreen({ navigation }: SplashProps) {
   const animationRef = useRef<React.ComponentRef<typeof LottieView>>(null);
 
-  useEffect(() => {
+  /*useEffect(() => {
     const timer = setTimeout(() => {
       UserProfile.isLoggedIn().then(isLoggedIn => {
         if (!isLoggedIn) {
-          // navigation.replace('Welcome');
+          navigation.replace('Welcome');
         } else {
-          // navigation.replace('Home');
+          navigation.replace('Home');
         }
-        navigation.replace('Welcome');
+        // navigation.replace('Welcome');
       });
     }, 5000);
 
     return () => clearTimeout(timer);
-  }, [navigation]);
+  }, [navigation]);*/
 
   return (
     <View style={welcomeStyles.container}>
