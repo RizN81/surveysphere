@@ -1,5 +1,4 @@
 import { useFocusEffect } from '@react-navigation/native';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import LottieView from 'lottie-react-native';
 import React, { useState } from 'react';
 import {
@@ -12,11 +11,11 @@ import {
 import { Button, TextInput } from 'react-native-paper';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { commonStyles } from '../styles/commonStyles';
-import { RootStackParamList } from '../types/types';
+import { SignupProps } from '../types/Props';
 import { SignupUtils } from './utils/Signup.utils';
-type Props = NativeStackScreenProps<RootStackParamList, 'Signup'>;
+// type Props = NativeStackScreenProps<RootStackParamList, 'Signup'>;
 
-export default function SignupScreen({ navigation }: Props) {
+export default function SignupScreen({ navigation }: SignupProps) {
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');

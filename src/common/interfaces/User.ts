@@ -3,6 +3,8 @@ export interface User {
   email: string | null;
   displayName: string | null;
   name?: string;
+  photoURL?: string;
+  createdAt?: Date;
 }
 
 export interface SignupData {

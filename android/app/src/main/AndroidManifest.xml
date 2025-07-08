@@ -22,5 +22,8 @@
             <category android:name="android.intent.category.LAUNCHER" />
         </intent-filter>
       </activity>
+       <meta-data
+            android:name="com.google.android.gms.auth.api.signin.v2.REQUESTED_SCOPES"
+            android:value="email" />
     </application>
 </manifest>

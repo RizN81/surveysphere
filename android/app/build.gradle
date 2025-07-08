@@ -86,6 +86,9 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+        manifestPlaceholders = [
+        appAuthRedirectScheme: "com.googleusercontent.apps.727921090579-7qg4lh4ql020no3jdb8rp2sfo3dmp9um"
+    ]
     }
     signingConfigs {
         debug {

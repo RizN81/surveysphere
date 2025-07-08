@@ -1,6 +1,3 @@
-// screens/WelcomeScreen.tsx
-
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import LottieView from 'lottie-react-native';
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
@@ -8,9 +5,9 @@ import { Button } from 'react-native-paper';
 import { responsiveFontSize } from 'react-native-responsive-dimensions';
 import { Messages } from '../constants/Messages';
 import { commonStyles } from '../styles/commonStyles';
-import { RootStackParamList } from '../types/types';
-type Props = NativeStackScreenProps<RootStackParamList, 'Welcome'>;
-export default function WelcomeScreen({ navigation }: Props) {
+import { WelcomeProps } from '../types/Props';
+
+export default function WelcomeScreen({ navigation }: WelcomeProps) {
   return (
     <View style={[commonStyles.container]}>
       <LottieView

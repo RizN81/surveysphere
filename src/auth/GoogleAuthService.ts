@@ -1,0 +1,42 @@
+import auth from '@react-native-firebase/auth';
+import {
+  GoogleSignin,
+  SignInResponse,
+} from '@react-native-google-signin/google-signin';
+import { User } from '../common/interfaces/User';
+
+GoogleSignin.configure({
+  webClientId:
+    '727921090579-7qg4lh4ql020no3jdb8rp2sfo3dmp9um.apps.googleusercontent.com',
+});
+
+export const GoogleAuthService = {
+  signInWithGoogle: async () => {
+    try {
+      await GoogleSignin.hasPlayServices({
+        showPlayServicesUpdateDialog: true,
+      });
+      const userInfo: SignInResponse = await GoogleSignin.signIn();
+      if (!userInfo || !userInfo.data) {
+        throw new Error('Google ID Token not available');
+      }
+      const googleCredential = auth.GoogleAuthProvider.credential(
+        userInfo.data.idToken,
+      );
+      const userCredential = await auth().signInWithCredential(
+        googleCredential,
+      );
+
+      const user = userCredential.user;
+      return {
+        uid: user.uid,
+        name: user.displayName,
+        email: user.email,
+        photoURL: user.photoURL,
+        displayName: user.displayName,
+      } as User;
+    } catch (error) {
+      throw error;
+    }
+  },
+};

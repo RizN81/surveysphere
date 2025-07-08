@@ -1,6 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useFocusEffect } from '@react-navigation/native';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import LottieView from 'lottie-react-native';
 import React, { useEffect, useState } from 'react';
 import { BackHandler, Text, TouchableOpacity, View } from 'react-native';
@@ -10,10 +9,9 @@ import DisclaimerModal from '../components/Modal/DisclaimerModal';
 import { useModal } from '../components/Modal/ModalService';
 import { Messages } from '../constants/Messages';
 import { commonStyles } from '../styles/commonStyles';
-import { RootStackParamList } from '../types/types';
+import { LoginProps } from '../types/Props';
 import { LoginUtils } from './utils/Login.utils';
-type Props = NativeStackScreenProps<RootStackParamList, 'Login'>;
-export default function LoginScreen({ navigation }: Props) {
+export default function LoginScreen({ navigation }: LoginProps) {
   const [email, setEmail] = React.useState('');
   const [password, setPassword] = React.useState('');
   const { showModal } = useModal();
@@ -47,7 +45,6 @@ export default function LoginScreen({ navigation }: Props) {
 
   const handleLoginPress = async () => {
     if (!LoginUtils.validateLoginForm(email, password)) return;
-
     setLoading(true);
     await LoginUtils.handleLogin(
       email,
@@ -56,6 +53,7 @@ export default function LoginScreen({ navigation }: Props) {
       () => setLoading(false),
     );
   };
+
   const showConfirmDialog = () => {
     showModal({
       title: 'Leaving ?',
@@ -67,6 +65,15 @@ export default function LoginScreen({ navigation }: Props) {
       },
     });
   };
+  const handleGoogleLogin = async () => {
+    setLoading(true);
+    const result = await LoginUtils.handleGoogleLogin();
+    // if (result) {
+    //   navigation.navigate('Home');
+    // }
+    setLoading(false);
+  };
+
   return (
     <PaperProvider>
       <View style={commonStyles.container}>
@@ -119,6 +126,10 @@ export default function LoginScreen({ navigation }: Props) {
 
           <TouchableOpacity
             style={[commonStyles.socialIcon, commonStyles.googleIconColor]}
+            onPress={async () => {
+              handleGoogleLogin();
+            }}
+            disabled={loading}
           >
             <Icon name="google" size={20} color="white" />
           </TouchableOpacity>

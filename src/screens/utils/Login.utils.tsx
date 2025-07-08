@@ -1,4 +1,5 @@
 import auth from '@react-native-firebase/auth';
+import { GoogleAuthService } from '../../auth/GoogleAuthService';
 import { User } from '../../common/interfaces/User';
 import ToastService from '../../components/Toast/ToastService';
 import { AppSettings } from '../../utility/AppSettings';
@@ -78,6 +79,20 @@ import { UserProfile } from '../../utility/UserProfile';
       onFinally();
     }
   };
-  static handleGoogleLogin = async () => {};
+  static handleGoogleLogin = async () => {
+    try {
+      const user = await GoogleAuthService.signInWithGoogle();
+      await UserProfile.saveUser(user);
+      ToastService.success('Success', 'Logged in with Google!');
+      return true;
+    } catch (error: any) {
+      console.error('Google Login Error:', error);
+      ToastService.error(
+        'Login Failed',
+        error.message || 'Could not login with Google',
+      );
+    }
+    return false;
+  };
   static handleFacebbokLogin = async () => {};
 }
