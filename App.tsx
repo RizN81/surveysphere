@@ -9,8 +9,9 @@
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import React, { useEffect } from 'react';
-import { ActivityIndicator, StatusBar, StyleSheet, View } from 'react-native';
+import LottieView from 'lottie-react-native';
+import React, { useEffect, useState } from 'react';
+import { StatusBar, StyleSheet, Text, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import Toast from 'react-native-toast-message';
 import { AuthProvider, useAuth } from './src/auth/AuthContext';
@@ -52,56 +53,45 @@ const AuthenticatedNavigator: React.FC = () => {
       <Drawer.Screen
         name="Home"
         component={HomeScreen}
-        options={{
-          title: 'Survey Sphere',
-          drawerLabel: 'Home',
-        }}
+        options={{ title: 'Survey Sphere', drawerLabel: 'Home' }}
       />
       <Drawer.Screen
         name="Profile"
         component={ProfileScreen}
-        options={{
-          title: 'Profile',
-          drawerLabel: 'Profile',
-        }}
+        options={{ title: 'Profile', drawerLabel: 'Profile' }}
       />
       <Drawer.Screen
         name="Settings"
         component={SettingsScreen}
-        options={{
-          title: 'Settings',
-          drawerLabel: 'Settings',
-        }}
+        options={{ title: 'Settings', drawerLabel: 'Settings' }}
       />
       <Drawer.Screen
         name="About"
         component={AboutScreen}
-        options={{
-          title: 'About',
-          drawerLabel: 'About',
-        }}
+        options={{ title: 'About', drawerLabel: 'About' }}
       />
       <Drawer.Screen
         name="Form"
         component={FormScreen}
-        options={{
-          title: 'Form',
-          drawerLabel: 'Form',
-        }}
+        options={{ title: 'Form', drawerLabel: 'Form' }}
       />
     </Drawer.Navigator>
   );
 };
 
-// Main App Navigator Component
 const AppNavigator: React.FC = () => {
   const { user, loading } = useAuth();
 
-  // Show loading screen while checking authentication state
   if (loading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#3b82f6" />
+        <LottieView
+          source={require('./assets/GradientAnimation.json')}
+          autoPlay
+          loop
+          style={{ width: 200, height: 200 }}
+        />
+        <Text style={{ marginTop: 16 }}>Loading user session...</Text>
       </View>
     );
   }
@@ -112,18 +102,13 @@ const AppNavigator: React.FC = () => {
         <StatusBar hidden={true} />
         <Stack.Navigator
           key={user ? 'authenticated' : 'unauthenticated'}
-          initialRouteName={user ? 'Main' : 'Splash'}
+          initialRouteName={user ? 'Home' : 'Welcome'}
           screenOptions={{ headerShown: false }}
         >
           {user ? (
-            // User is authenticated - show main app screens
-            <>
-              <Stack.Screen name="Main" component={AuthenticatedNavigator} />
-            </>
+            <Stack.Screen name="Home" component={AuthenticatedNavigator} />
           ) : (
-            // User is not authenticated - show auth flow screens
             <>
-              <Stack.Screen name="Splash" component={SplashScreen} />
               <Stack.Screen name="Welcome" component={WelcomeScreen} />
               <Stack.Screen name="Login" component={LoginScreen} />
               <Stack.Screen name="Signup" component={SignupScreen} />
@@ -136,16 +121,20 @@ const AppNavigator: React.FC = () => {
   );
 };
 
-// Main App Component
 function App(): React.JSX.Element {
+  const [showSplash, setShowSplash] = useState(true);
+
   useEffect(() => {
-    // Any app-level configurations needs to be Initialize here
+    const timer = setTimeout(() => {
+      setShowSplash(false);
+    }, 3000); // Show branding splash for 3 seconds
+    return () => clearTimeout(timer);
   }, []);
 
   return (
     <GestureHandlerRootView style={styles.gesture}>
       <AuthProvider>
-        <AppNavigator />
+        {showSplash ? <SplashScreen /> : <AppNavigator />}
       </AuthProvider>
     </GestureHandlerRootView>
   );

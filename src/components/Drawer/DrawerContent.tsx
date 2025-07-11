@@ -11,20 +11,23 @@ import {
   Switch,
   Text,
   TouchableRipple,
-  useTheme,
 } from 'react-native-paper';
 import { User } from '../../common/interfaces/User';
 import { UserProfile } from '../../utility/UserProfile';
 import {
+  AboutIcon,
+  AttributionIcon,
+  DisclaimerIcon,
   HomeIcon,
   ProfileIcon,
   SettingsIcon,
   SignOutIcon,
   SupportIcon,
+  TermsAndCondtionIcon,
 } from './DrawerIcons';
 
 export const DrawerContent = (props: DrawerContentComponentProps) => {
-  const theme = useTheme();
+  // const theme = useTheme();
   const [isDarkTheme, setIsDarkTheme] = React.useState(false);
   const [user, setUser] = useState<User | null>(null);
   const toggleTheme = () => {
@@ -59,32 +62,34 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
                 </Text>
               </View>
             </View>
-
-            {/* <View style={styles.row}>
-              <View style={styles.section}>
-                <Text
-                  variant="bodyMedium"
-                  style={[styles.paragraph, styles.caption]}
-                >
-                  80
-                </Text>
-                <Text variant="bodySmall" style={styles.caption}>
-                  Following
-                </Text>
-              </View>
-              <View style={styles.section}>
-                <Text
-                  variant="bodyMedium"
-                  style={[styles.paragraph, styles.caption]}
-                >
-                  100
-                </Text>
-                <Text variant="bodySmall" style={styles.caption}>
-                  Followers
-                </Text>
-              </View>
-            </View> */}
           </View>
+          {/* About Section */}
+          <Drawer.Section title="About">
+            <DrawerItem
+              icon={TermsAndCondtionIcon}
+              label="Terms And Conditions"
+              focused={props.state.index === 0}
+              onPress={() => props.navigation.navigate('TermsAndCondtion')}
+            />
+            <DrawerItem
+              icon={DisclaimerIcon}
+              label="Disclaimer"
+              focused={props.state.index === 0}
+              onPress={() => props.navigation.navigate('Disclaimer')}
+            />
+            <DrawerItem
+              icon={AttributionIcon}
+              label="Attribution"
+              focused={props.state.index === 0}
+              onPress={() => props.navigation.navigate('Attribution')}
+            />
+            <DrawerItem
+              icon={AboutIcon}
+              label="About"
+              focused={props.state.index === 0}
+              onPress={() => props.navigation.navigate('About')}
+            />
+          </Drawer.Section>
 
           {/* Navigation Items */}
           <Drawer.Section style={styles.drawerSection}>

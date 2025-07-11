@@ -32,6 +32,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     async (firebaseUser: FirebaseAuthTypes.User) => {
       try {
         const currentUser = await UserService.getOrCreateUser(firebaseUser);
+        console.log('Get User Data ', currentUser);
         setUser(currentUser);
         return currentUser;
       } catch (error) {
