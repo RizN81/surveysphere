@@ -26,6 +26,7 @@ import { SettingsScreen } from './src/screens/SettingsScreen';
 import SignupScreen from './src/screens/SignupScreen';
 import SplashScreen from './src/screens/SpalshScreen';
 import WelcomeScreen from './src/screens/WelcomeScreen';
+import { welcomeStyles } from './src/styles/commonStyles';
 import { RootStackParamList } from './src/types/types';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -89,9 +90,9 @@ const AppNavigator: React.FC = () => {
           source={require('./assets/GradientAnimation.json')}
           autoPlay
           loop
-          style={{ width: 200, height: 200 }}
+          style={welcomeStyles.animation}
         />
-        <Text style={{ marginTop: 16 }}>Loading user session...</Text>
+        <Text style={welcomeStyles.text}>Loading user session...</Text>
       </View>
     );
   }
@@ -102,11 +103,11 @@ const AppNavigator: React.FC = () => {
         <StatusBar hidden={true} />
         <Stack.Navigator
           key={user ? 'authenticated' : 'unauthenticated'}
-          initialRouteName={user ? 'Home' : 'Welcome'}
+          initialRouteName={user ? 'Main' : 'Welcome'}
           screenOptions={{ headerShown: false }}
         >
           {user ? (
-            <Stack.Screen name="Home" component={AuthenticatedNavigator} />
+            <Stack.Screen name="Main" component={AuthenticatedNavigator} />
           ) : (
             <>
               <Stack.Screen name="Welcome" component={WelcomeScreen} />
