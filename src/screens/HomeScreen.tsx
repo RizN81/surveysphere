@@ -1,10 +1,15 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { useTheme } from 'react-native-paper';
 
 const HomeScreen = () => {
+  const { colors } = useTheme();
+  console.log(colors);
   return (
-    <View style={styles.container}>
-      <Text style={styles.text}>Welcome to the Home Screen!</Text>
+    <View style={[{ backgroundColor: colors.background }, styles.container]}>
+      <Text style={[{ color: colors.text }, styles.text]}>
+        Welcome to the Home Screen!
+      </Text>
     </View>
   );
 };
@@ -14,7 +19,6 @@ export default HomeScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
     alignItems: 'center', // centers horizontally
     justifyContent: 'center', // centers vertically
   },

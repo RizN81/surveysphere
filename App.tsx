@@ -10,9 +10,10 @@ import { createDrawerNavigator } from '@react-navigation/drawer';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import LottieView from 'lottie-react-native';
-import React, { useEffect, useState } from 'react';
+import React, { createContext, useEffect, useState } from 'react';
 import { StatusBar, StyleSheet, Text, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { PaperProvider } from 'react-native-paper';
 import Toast from 'react-native-toast-message';
 import { AuthProvider, useAuth } from './src/auth/AuthContext';
 import { DrawerContent } from './src/components/Drawer/DrawerContent';
@@ -27,11 +28,15 @@ import SignupScreen from './src/screens/SignupScreen';
 import SplashScreen from './src/screens/SpalshScreen';
 import WelcomeScreen from './src/screens/WelcomeScreen';
 import { welcomeStyles } from './src/styles/commonStyles';
+import { DarkTheme, LightTheme } from './src/styles/Themes';
 import { RootStackParamList } from './src/types/types';
-
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Drawer = createDrawerNavigator();
 
+export const ThemeContext = createContext({
+  isDarkTheme: false,
+  toggleTheme: () => {},
+});
 const AuthenticatedNavigator: React.FC = () => {
   return (
     <Drawer.Navigator
@@ -124,7 +129,9 @@ const AppNavigator: React.FC = () => {
 
 function App(): React.JSX.Element {
   const [showSplash, setShowSplash] = useState(true);
-
+  const [isDarkTheme, setIsDarkTheme] = useState(false);
+  const toggleTheme = () => setIsDarkTheme(!isDarkTheme);
+  const theme = isDarkTheme ? DarkTheme : LightTheme;
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowSplash(false);
@@ -133,11 +140,15 @@ function App(): React.JSX.Element {
   }, []);
 
   return (
-    <GestureHandlerRootView style={styles.gesture}>
-      <AuthProvider>
-        {showSplash ? <SplashScreen /> : <AppNavigator />}
-      </AuthProvider>
-    </GestureHandlerRootView>
+    <ThemeContext.Provider value={{ isDarkTheme, toggleTheme }}>
+      <PaperProvider theme={theme}>
+        <GestureHandlerRootView style={styles.gesture}>
+          <AuthProvider>
+            {showSplash ? <SplashScreen /> : <AppNavigator />}
+          </AuthProvider>
+        </GestureHandlerRootView>
+      </PaperProvider>
+    </ThemeContext.Provider>
   );
 }
 

@@ -1,11 +1,12 @@
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-interface IconProps {
+import { AppColors } from '../../styles/Colors';
+export interface IconProps {
   color: string;
   size: number;
 }
-export const HomeIcon = ({ color, size }: IconProps) => (
+export const HomeIcon = ({ color = AppColors.Coral_Red, size }: IconProps) => (
   <MaterialCommunityIcons name="home-outline" color={color} size={size} />
 );
 
