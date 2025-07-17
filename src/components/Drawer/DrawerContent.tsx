@@ -149,7 +149,9 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
           <Drawer.Section title="Preferences">
             <TouchableRipple onPress={toggleTheme}>
               <View style={styles.preference}>
-                <Text>Dark Theme</Text>
+                <Text style={{ color: colors.drawerItemActiveLabel }}>
+                  Dark Theme
+                </Text>
                 <View pointerEvents="none">
                   <Switch value={isDarkTheme} />
                 </View>
@@ -219,7 +221,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingVertical: 12,
-    paddingHorizontal: 16,
+    marginHorizontal: 10,
+    paddingHorizontal: 20,
   },
   screen: {
     flex: 1,

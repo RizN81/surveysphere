@@ -47,13 +47,13 @@ export const COLORS_LIGHT: Colors = {
   Yellow: '#FFC233',
   Purple: '#736D99',
   black: '#000000',
-  white: '#bb86fc',
+  white: '#ffffff',
   // Navigation Drawer
   drawerBackground: '#FEFBFF',
   drawerContainer: '#F7F2FA',
 
   // Drawer Items
-  drawerItemActiveLabel: '#1C1B1F',
+  drawerItemActiveLabel: '#6750A4',
   drawerItemInactiveLabel: '#49454F',
   drawerItemActiveIcon: '#6750A4',
   drawerItemInactiveIcon: '#49454F',
@@ -89,7 +89,7 @@ export const COLORS_DARK: Colors = {
   // Drawer Items
   drawerItemActiveLabel: '#E6E1E5',
   drawerItemInactiveLabel: '#CAC4D0',
-  drawerItemActiveIcon: '#D0BCFF',
+  drawerItemActiveIcon: '#E6E1E5', //'#D0BCFF',
   drawerItemInactiveIcon: '#CAC4D0',
 
   // Section and Dividers
