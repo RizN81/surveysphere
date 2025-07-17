@@ -1,5 +1,7 @@
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-interface IconProps {
+export interface IconProps {
   color: string;
   size: number;
 }
@@ -16,7 +18,7 @@ export const BookmarkIcon = ({ color, size }: IconProps) => (
 );
 
 export const SettingsIcon = ({ color, size }: IconProps) => (
-  <MaterialCommunityIcons name="settings-outline" color={color} size={size} />
+  <Ionicons name="settings-outline" color={color} size={size} />
 );
 
 export const SupportIcon = ({ color, size }: IconProps) => (
@@ -27,6 +29,23 @@ export const SupportIcon = ({ color, size }: IconProps) => (
   />
 );
 
+export const TermsAndCondtionIcon = ({ color, size }: IconProps) => (
+  <MaterialCommunityIcons
+    name="information-outline"
+    color={color}
+    size={size}
+  />
+);
+
+export const DisclaimerIcon = ({ color, size }: IconProps) => (
+  <AntDesign name="warning" color={color} size={size} />
+);
+export const AttributionIcon = ({ color, size }: IconProps) => (
+  <AntDesign name="link" color={color} size={size} />
+);
+export const AboutIcon = ({ color, size }: IconProps) => (
+  <Ionicons name="help-outline" color={color} size={size} />
+);
 export const SignOutIcon = ({ color, size }: IconProps) => (
   <MaterialCommunityIcons name="exit-to-app" color={color} size={size} />
 );

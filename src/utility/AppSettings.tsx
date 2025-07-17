@@ -5,6 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
  */
 export class AppSettings {
   static DISCLAIMER_ACCEPTED = 'disclaimerAccepted';
+  static THEME_MODE = 'themeMode';
   /**
    * Checks if the disclaimer has been accepted by the user.
    *
@@ -21,5 +22,11 @@ export class AppSettings {
    */
   static async setDisclaimerAccepted(accepted: string): Promise<void> {
     await AsyncStorage.setItem(AppSettings.DISCLAIMER_ACCEPTED, accepted);
+  }
+  static async setThemeMode(theme: string) {
+    await AsyncStorage.setItem(AppSettings.THEME_MODE, theme);
+  }
+  static async getThemeMode() {
+    return await AsyncStorage.getItem(AppSettings.THEME_MODE);
   }
 }

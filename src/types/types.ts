@@ -37,3 +37,36 @@ export type DrawerParamList = {
   About: undefined;
   Form: undefined;
 };
+
+export type Colors = {
+  primary: string;
+  secondary: string;
+  Blue: string;
+  Light_Green: string;
+  Coral_Red: string;
+  Yellow: string;
+  Purple: string;
+  black: string;
+  white: string;
+  // Navigation Drawer
+  drawerBackground: string;
+  drawerContainer: string;
+
+  // Drawer Items
+  drawerItemActiveLabel: string;
+  drawerItemInactiveLabel: string;
+  drawerItemActiveIcon: string;
+  drawerItemInactiveIcon: string;
+
+  // Section and Dividers
+  drawerSectionLine: string;
+  drawerSectionTitle: string;
+
+  // User Info
+  drawerUsername: string;
+  drawerEmail: string;
+
+  // Backgrounds
+  drawerActiveBackground: string;
+  drawerInactiveBackground: string;
+};
