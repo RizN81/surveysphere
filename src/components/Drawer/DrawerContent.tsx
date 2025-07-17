@@ -26,7 +26,7 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
   const { isDarkTheme, toggleTheme } = useContext(ThemeContext);
   const colorScheme = isDarkTheme ? 'dark' : 'light';
   const colors = COLORS[colorScheme ?? 'dark'];
-  console.log('colors ', colors.primary, 'theme ', colorScheme);
+  // console.log('colors ', colors, 'theme ', colorScheme);
   const [user, setUser] = useState<User | null>(null);
   useEffect(() => {
     const getUserDetails = async () => {
@@ -36,7 +36,7 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
   }, []);
 
   return (
-    <View style={[{ backgroundColor: colors.secondary }, styles.drawerContent]}>
+    <View style={[{ backgroundColor: colors.primary }, styles.drawerContent]}>
       el
       <DrawerContentScrollView {...props}>
         <View style={styles.drawerContent}>
@@ -65,7 +65,7 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
             <DrawerItem
               icon={HomeIcon}
               label="Home"
-              labelStyle={{ color: colors.primary }}
+              labelStyle={{ color: colors.Coral_Red }}
               onPress={() => props.navigation.navigate('Home')}
             />
             <DrawerItem

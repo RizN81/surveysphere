@@ -30,6 +30,7 @@ import WelcomeScreen from './src/screens/WelcomeScreen';
 import { welcomeStyles } from './src/styles/commonStyles';
 import { DarkTheme, LightTheme } from './src/styles/Themes';
 import { RootStackParamList } from './src/types/types';
+import { AppSettings } from './src/utility/AppSettings';
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Drawer = createDrawerNavigator();
 
@@ -130,9 +131,16 @@ const AppNavigator: React.FC = () => {
 function App(): React.JSX.Element {
   const [showSplash, setShowSplash] = useState(true);
   const [isDarkTheme, setIsDarkTheme] = useState(false);
-  const toggleTheme = () => setIsDarkTheme(!isDarkTheme);
+  const toggleTheme = () => {
+    setIsDarkTheme(!isDarkTheme);
+    AppSettings.setThemeMode(isDarkTheme ? 'light' : 'dark');
+  };
   const theme = isDarkTheme ? DarkTheme : LightTheme;
   useEffect(() => {
+    AppSettings.getThemeMode().then(saved => {
+      if (saved === 'dark') setIsDarkTheme(true);
+      if (saved === 'light') setIsDarkTheme(false);
+    });
     const timer = setTimeout(() => {
       setShowSplash(false);
     }, 3000); // Show branding splash for 3 seconds
