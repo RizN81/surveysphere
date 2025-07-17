@@ -4,17 +4,11 @@ import {
   DrawerItem,
 } from '@react-navigation/drawer';
 import React, { useContext, useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import {
-  Avatar,
-  Drawer,
-  Switch,
-  Text,
-  TouchableRipple,
-} from 'react-native-paper';
+import { StyleSheet, Switch, View } from 'react-native';
+import { Avatar, Drawer, Text, TouchableRipple } from 'react-native-paper';
 import { ThemeContext } from '../../../App';
 import { User } from '../../common/interfaces/User';
-import { AppColors } from '../../styles/Colors';
+import { COLORS } from '../../styles/Themes';
 import { UserProfile } from '../../utility/UserProfile';
 import {
   AboutIcon,
@@ -29,10 +23,11 @@ import {
 } from './DrawerIcons';
 
 export const DrawerContent = (props: DrawerContentComponentProps) => {
-  // const theme = useTheme();
   const { isDarkTheme, toggleTheme } = useContext(ThemeContext);
+  const colorScheme = isDarkTheme ? 'dark' : 'light';
+  const colors = COLORS[colorScheme ?? 'dark'];
+  console.log('colors ', colors.primary, 'theme ', colorScheme);
   const [user, setUser] = useState<User | null>(null);
-
   useEffect(() => {
     const getUserDetails = async () => {
       setUser(await UserProfile.getUser());
@@ -41,7 +36,8 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
   }, []);
 
   return (
-    <View style={styles.drawerContent}>
+    <View style={[{ backgroundColor: colors.secondary }, styles.drawerContent]}>
+      el
       <DrawerContentScrollView {...props}>
         <View style={styles.drawerContent}>
           {/* User Profile Section */}
@@ -69,7 +65,7 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
             <DrawerItem
               icon={HomeIcon}
               label="Home"
-              labelStyle={{ color: AppColors.Coral_Red }}
+              labelStyle={{ color: colors.primary }}
               onPress={() => props.navigation.navigate('Home')}
             />
             <DrawerItem
@@ -126,7 +122,6 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
           </Drawer.Section>
         </View>
       </DrawerContentScrollView>
-
       {/* Sign Out Section */}
       <Drawer.Section style={styles.bottomDrawerSection}>
         <DrawerItem

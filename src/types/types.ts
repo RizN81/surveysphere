@@ -37,3 +37,13 @@ export type DrawerParamList = {
   About: undefined;
   Form: undefined;
 };
+
+export type Colors = {
+  primary: string;
+  secondary: string;
+  Blue: string;
+  Light_Green: string;
+  Coral_Red: string;
+  Yellow: string;
+  Purple: string;
+};
