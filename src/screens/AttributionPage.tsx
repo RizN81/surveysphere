@@ -85,7 +85,7 @@ const AttributionPage = () => {
                 {AttributionText.userContent.title}
               </Text>
               <Text variant="bodyMedium">
-                AttributionText.userContent.description{' '}
+                {AttributionText.userContent.description}
                 <Text
                   style={styles.link}
                   onPress={() =>
