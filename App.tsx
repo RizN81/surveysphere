@@ -46,13 +46,14 @@ const AuthenticatedNavigator: React.FC = () => {
     <Drawer.Navigator
       drawerContent={props => <DrawerContent {...props} />}
       screenOptions={{
-        headerShown: true,
+        headerShown: false,
         drawerStyle: {
-          backgroundColor: '#ffffff',
+          backgroundColor: '#161111ff',
           width: 280,
         },
         headerStyle: {
           backgroundColor: '#3b82f6',
+          height: 70,
         },
         headerTintColor: '#fff',
         headerTitleStyle: {
@@ -63,17 +64,29 @@ const AuthenticatedNavigator: React.FC = () => {
       <Drawer.Screen
         name="Home"
         component={HomeScreen}
-        options={{ title: 'Survey Sphere', drawerLabel: 'Home' }}
+        options={{
+          title: 'Survey Sphere',
+          headerStyle: {
+            backgroundColor: '#FF7F50',
+            height: 75,
+          },
+        }}
       />
       <Drawer.Screen
         name="Profile"
         component={ProfileScreen}
-        options={{ title: 'Profile', drawerLabel: 'Profile' }}
+        options={{
+          title: 'Profile',
+          drawerLabel: 'Profile',
+        }}
       />
       <Drawer.Screen
         name="Settings"
         component={SettingsScreen}
-        options={{ title: 'Settings', drawerLabel: 'Settings' }}
+        options={{
+          title: 'Settings',
+          drawerLabel: 'Settings',
+        }}
       />
       <Drawer.Screen
         name="About"
@@ -89,7 +102,7 @@ const AuthenticatedNavigator: React.FC = () => {
         name="TermsAndConditions"
         component={TermsAndConditionsPage}
         options={{
-          title: 'TermsAndConditions',
+          title: 'T&C',
           drawerLabel: 'TermsAndConditions',
         }}
       />
