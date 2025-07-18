@@ -1,71 +1,124 @@
+import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { responsiveWidth } from 'react-native-responsive-dimensions';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { CustomButtonProps } from '../../types/Props';
+
 const BUTTON_HEIGHT = 45;
-const BORDER_RADIUS = 8;
+const BORDER_RADIUS = 24;
+
 const CustomButton: React.FC<CustomButtonProps> = ({
   title,
-  backgroundColor,
+  leftColor = '#ccc',
+  rightColor = '#fff',
+  textColor = '#fff',
+  borderColor,
   icon,
+  iconColor = '#fff',
+  iconSize = 22,
   onPress,
+  style,
+  iconDirection = 'right',
+  fontSize = 16,
+  borderWidth = 0,
+  fontFamily,
+  borderRadius = BORDER_RADIUS,
+  iconOnly = false,
+  showRight = false,
+  width = 250,
 }) => {
   return (
     <TouchableOpacity
-      style={[styles.button, { shadowColor: backgroundColor }]}
       onPress={onPress}
+      activeOpacity={0.85}
+      style={[
+        styles.container,
+        {
+          borderRadius,
+          borderColor,
+          borderWidth,
+          width,
+          backgroundColor: borderWidth > 0 ? '#fff' : leftColor,
+        },
+        style,
+      ]}
     >
-      <View style={[styles.slant, { backgroundColor }]}>
-        <Text style={styles.buttonText}>{title}</Text>
-        {icon && (
-          <Icon name={icon} size={18} color="#fff" style={styles.icon} />
+      <View style={[styles.content]}>
+        {!iconOnly && iconDirection === 'left' && icon && (
+          <Icon
+            name={icon}
+            size={iconSize}
+            color={iconColor}
+            style={styles.icon}
+          />
+        )}
+        {!iconOnly && (
+          <Text
+            style={[styles.text, { color: textColor, fontSize, fontFamily }]}
+          >
+            {title}
+          </Text>
+        )}
+        {!iconOnly && iconDirection === 'right' && icon && (
+          <Icon
+            name={icon}
+            size={iconSize}
+            color={iconColor}
+            style={styles.icon}
+          />
+        )}
+        {iconOnly && icon && (
+          <Icon name={icon} size={iconSize} color={iconColor} />
         )}
       </View>
+
+      {showRight && (
+        <View
+          style={[
+            styles.rightSegment,
+            {
+              backgroundColor: rightColor,
+              borderTopRightRadius: borderRadius,
+              borderBottomRightRadius: borderRadius,
+            },
+          ]}
+        />
+      )}
     </TouchableOpacity>
   );
 };
 
 const styles = StyleSheet.create({
-  button: {
-    flexDirection: 'row',
+  container: {
     height: BUTTON_HEIGHT,
-    width: responsiveWidth(50),
-    borderRadius: BORDER_RADIUS,
-    overflow: 'hidden',
-    backgroundColor: 'transparent',
-    elevation: 2,
-    shadowOpacity: 0.18,
-    shadowRadius: 3,
-    shadowOffset: { width: 2, height: 2 },
-    margin: 10,
-  },
-  slant: {
     flexDirection: 'row',
     alignItems: 'center',
-    height: BUTTON_HEIGHT,
-    width: responsiveWidth(40),
+    justifyContent: 'space-between',
+    shadowColor: '#000',
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 4,
+    overflow: 'hidden',
+    alignSelf: 'center',
+  },
+  content: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    flex: 1,
     justifyContent: 'center',
-    borderTopLeftRadius: BORDER_RADIUS,
-    borderBottomLeftRadius: BORDER_RADIUS,
-    transform: [{ skewX: '-15deg' }],
   },
-  rest: {
-    width: '25%',
-    height: BUTTON_HEIGHT,
-    backgroundColor: '#fff',
-    borderTopRightRadius: BORDER_RADIUS,
-    borderBottomRightRadius: BORDER_RADIUS,
-  },
-  buttonText: {
-    color: '#fff',
-    fontWeight: '500',
+  text: {
+    fontWeight: 'bold',
     letterSpacing: 1,
-    fontSize: 15,
-    transform: [{ skewX: '15deg' }],
+    marginHorizontal: 4,
   },
   icon: {
-    marginLeft: 8,
-    transform: [{ skewX: '15deg' }],
+    marginHorizontal: 4,
+  },
+  rightSegment: {
+    width: 40,
+    height: '100%',
   },
 });
 

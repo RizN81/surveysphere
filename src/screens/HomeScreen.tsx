@@ -1,30 +1,75 @@
+/* eslint-disable react-native/no-inline-styles */
 import React from 'react';
-import { Alert, StyleSheet, Text, View } from 'react-native';
-import { useTheme } from 'react-native-paper';
-import CustomButton from '../components/Buttons/CustomButton';
+import { SafeAreaView, StyleSheet, View } from 'react-native';
+import SlantedButton from '../components/Buttons/SlantedButton';
 
 const HomeScreen = () => {
-  const { colors } = useTheme();
   return (
-    <View style={[{ backgroundColor: colors.background }, styles.container]}>
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-        <CustomButton
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#fff' }}>
+      <View
+        style={{
+          flex: 1,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <SlantedButton
           title="DOWNLOAD"
-          backgroundColor="#e96e87"
           icon="arrow-down"
-          onPress={() => Alert.alert('Download!')}
+          onPress={() => console.log('Download pressed')}
         />
+
+        {/* <CustomButton
+          title="DOWNLOAD"
+          leftColor="#E57373"
+          icon="arrow-down"
+          iconDirection="right"
+          onPress={function (event: GestureResponderEvent): void {
+            throw new Error('Function not implemented.');
+          }}
+        />
+
         <CustomButton
-          title="UPLOAD"
-          backgroundColor="#4fc3f7"
-          icon="arrow-up"
-          onPress={() => Alert.alert('Upload!')}
+          icon="cog"
+          iconOnly
+          leftColor="#4FC3F7"
+          iconColor="#fff"
+          borderRadius={50}
+          onPress={function (event: GestureResponderEvent): void {
+            throw new Error('Function not implemented.');
+          }}
         />
+
+        <CustomButton
+          title="OKAY"
+          textColor="#3CB371"
+          borderColor="#3CB371"
+          borderWidth={1}
+          leftColor="#fff"
+          showRight={false}
+          icon="check"
+          iconColor="#3CB371"
+          iconDirection="right"
+          onPress={function (event: GestureResponderEvent): void {
+            throw new Error('Function not implemented.');
+          }}
+        />
+
+        <CustomButton
+          title="MESSAGE"
+          textColor="#1ABC9C"
+          borderColor="#1ABC9C"
+          borderWidth={1}
+          leftColor="#fff"
+          showRight={false}
+          icon="email-outline"
+          iconColor="#1ABC9C"
+          onPress={function (event: GestureResponderEvent): void {
+            throw new Error('Function not implemented.');
+          }}
+        /> */}
       </View>
-      <Text style={[{ color: colors.text }, styles.text]}>
-        Welcome to the Home Screen!
-      </Text>
-    </View>
+    </SafeAreaView>
   );
 };
 

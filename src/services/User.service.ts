@@ -7,9 +7,7 @@ export class UserService {
     firebaseUser: FirebaseAuthTypes.User,
   ): Promise<User> {
     const userRef = firestore().collection('users').doc(firebaseUser.uid);
-    console.log('userRef ', userRef);
     const userDoc = await userRef.get();
-    console.log('userDoc ', userDoc.exists());
     if (!userDoc.exists()) {
       // Create new user record
       const newUser: User = {
