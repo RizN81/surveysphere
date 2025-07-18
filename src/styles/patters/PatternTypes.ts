@@ -8,14 +8,6 @@ export interface BasePatternProps {
   randomSizes?: boolean;
 }
 
-export enum PatternType {
-  dots = 'dots',
-  lines = 'lines',
-  waves = 'waves',
-  triangles = 'triangles',
-  grid = 'grid',
-  circles = 'circles',
-}
 // Main component props interface
 export interface PatternBackgroundProps {
   children?: React.ReactNode;

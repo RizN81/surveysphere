@@ -8,9 +8,8 @@ export const HomePatterStyle = {
   patternSize: 120,
   randomSizes: true,
 };
-
 export const ProfilePatterStyle = {
-  backgroundColor: '#A3DC9A',
+  backgroundColor: '#F7374F',
   patternColor: '#FFFFFF',
   patternType: PatternType.DOTS,
   patternOpacity: 0.15,
@@ -24,4 +23,12 @@ export const SettingsPatterStyle = {
   patternOpacity: 0.15,
   patternSize: 160,
   randomSizes: true,
+};
+export const TandCPatterStyle = {
+  backgroundColor: '#4793AF',
+  patternColor: '#FFFFFF',
+  patternType: PatternType.GRID,
+  patternOpacity: 0.15,
+  patternSize: 24,
+  randomSizes: false,
 };

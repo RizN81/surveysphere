@@ -18,7 +18,6 @@ import {
   ProfileIcon,
   SettingsIcon,
   SignOutIcon,
-  SupportIcon,
   TermsAndCondtionIcon,
 } from './DrawerIcons';
 
@@ -93,15 +92,6 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
               label="Settings"
               labelStyle={{ color: colors.drawerItemActiveLabel }}
               onPress={() => props.navigation.navigate('Settings')}
-            />
-            <DrawerItem
-              activeBackgroundColor={colors.drawerActiveBackground}
-              icon={({ size }) => (
-                <SupportIcon color={colors.drawerItemActiveIcon} size={size} />
-              )}
-              label="Support"
-              labelStyle={{ color: colors.drawerItemActiveLabel }}
-              onPress={() => props.navigation.navigate('Support')}
             />
           </Drawer.Section>
           {/* About Section */}
