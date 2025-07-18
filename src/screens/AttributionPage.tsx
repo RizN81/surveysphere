@@ -1,7 +1,6 @@
-import React, { useContext } from 'react';
+import React from 'react';
 import { Linking, ScrollView, StyleSheet } from 'react-native';
 import { Card, Text } from 'react-native-paper';
-import { ThemeContext } from '../../App';
 import CustomHeader from '../components/Header/CustomHeader';
 import { AttributionText } from '../constants/Messages';
 import PatternBackground from '../styles/PatternBackground';
@@ -9,13 +8,10 @@ import {
   AttributionPatterStyle,
   DisclaimerPatterStyle,
 } from '../styles/PatternsStyles';
-import { COLORS } from '../styles/Themes';
 
 const AttributionPage = () => {
   const openURL = (url: string) => Linking.openURL(url);
-  const { isDarkTheme } = useContext(ThemeContext);
-  const colorScheme = isDarkTheme ? 'dark' : 'light';
-  const colors = COLORS[colorScheme ?? 'dark'];
+
   return (
     <>
       <CustomHeader

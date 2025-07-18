@@ -30,4 +30,19 @@ export class UserService {
       };
     }
   }
+
+  static updateUserProfile = async (uid: string, data: Partial<User>) => {
+    try {
+      await firestore()
+        .collection('users')
+        .doc(uid)
+        .update({
+          ...data,
+          updatedAt: firestore.FieldValue.serverTimestamp(),
+        });
+    } catch (error) {
+      console.error('Failed to update profile:', error);
+      throw error;
+    }
+  };
 }

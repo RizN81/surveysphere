@@ -5,6 +5,13 @@ export interface User {
   name?: string;
   photoURL?: string;
   createdAt?: Date;
+  address?: string;
+  country?: string;
+  state?: string;
+  city?: string;
+  pincode?: string;
+  phone?: string;
+  isProfileVisible?: boolean;
 }
 
 export interface SignupData {
