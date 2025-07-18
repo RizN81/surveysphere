@@ -2,7 +2,13 @@ import React, { useContext } from 'react';
 import { Linking, ScrollView, StyleSheet } from 'react-native';
 import { Card, Text } from 'react-native-paper';
 import { ThemeContext } from '../../App';
+import CustomHeader from '../components/Header/CustomHeader';
 import { AttributionText } from '../constants/Messages';
+import PatternBackground from '../styles/PatternBackground';
+import {
+  AttributionPatterStyle,
+  DisclaimerPatterStyle,
+} from '../styles/PatternsStyles';
 import { COLORS } from '../styles/Themes';
 
 const AttributionPage = () => {
@@ -11,30 +17,40 @@ const AttributionPage = () => {
   const colorScheme = isDarkTheme ? 'dark' : 'light';
   const colors = COLORS[colorScheme ?? 'dark'];
   return (
-    <ScrollView
-      contentContainerStyle={[
-        { backgroundColor: colors.drawerBackground },
-        styles.container,
-      ]}
-    >
-      <Text variant="titleLarge" style={styles.pageTitle}>
-        {AttributionText.pageTitle}
-      </Text>
-
-      <Text variant="bodyMedium" style={styles.introText}>
-        {AttributionText.intro}
-      </Text>
-      <Text variant="bodyMedium" style={styles.footerText}>
-        {AttributionText.lastUpdated}
-      </Text>
-      <Card style={styles.card}>
-        <Card.Content>
-          <Text variant="titleLarge" style={styles.cardTitle}>
-            {AttributionText.sources.title}
+    <>
+      <CustomHeader
+        title="Attribution"
+        style={{ backgroundColor: AttributionPatterStyle.backgroundColor }}
+        onProfilePress={() => {}}
+      />
+      <PatternBackground
+        backgroundColor={AttributionPatterStyle.backgroundColor}
+        patternColor={AttributionPatterStyle.patternColor}
+        patternType={AttributionPatterStyle.patternType}
+        patternOpacity={AttributionPatterStyle.patternOpacity}
+        patternSize={AttributionPatterStyle.patternSize}
+        randomSizes={DisclaimerPatterStyle.randomSizes}
+        style={styles.backgroundContainer}
+      >
+        <ScrollView contentContainerStyle={[styles.container]}>
+          <Text variant="titleLarge" style={styles.pageTitle}>
+            {AttributionText.pageTitle}
           </Text>
-          <Text variant="bodyMedium">
-            {AttributionText.sources.description}:{' '}
-            {/* <Text
+
+          <Text variant="bodyMedium" style={styles.introText}>
+            {AttributionText.intro}
+          </Text>
+          <Text variant="bodyMedium" style={styles.footerText}>
+            {AttributionText.lastUpdated}
+          </Text>
+          <Card style={styles.card}>
+            <Card.Content>
+              <Text variant="titleLarge" style={styles.cardTitle}>
+                {AttributionText.sources.title}
+              </Text>
+              <Text variant="bodyMedium">
+                {AttributionText.sources.description}:{' '}
+                {/* <Text
               style={{ color: 'blue' }}
               onPress={() => openURL(AttributionText.sources.links.surveyMonkey.url)}
             >
@@ -48,39 +64,43 @@ const AttributionPage = () => {
               {AttributionText.sources.links.googleForms.name}
             </Text>
             . */}
-          </Text>
-        </Card.Content>
-      </Card>
+              </Text>
+            </Card.Content>
+          </Card>
 
-      <Card style={styles.card}>
-        <Card.Content>
-          <Text variant="titleLarge" style={styles.cardTitle}>
-            {AttributionText.aiContent.title}
-          </Text>
-          <Text variant="bodyMedium">
-            {AttributionText.aiContent.description}
-          </Text>
-        </Card.Content>
-      </Card>
+          <Card style={styles.card}>
+            <Card.Content>
+              <Text variant="titleLarge" style={styles.cardTitle}>
+                {AttributionText.aiContent.title}
+              </Text>
+              <Text variant="bodyMedium">
+                {AttributionText.aiContent.description}
+              </Text>
+            </Card.Content>
+          </Card>
 
-      <Card style={styles.card}>
-        <Card.Content>
-          <Text variant="titleLarge" style={styles.cardTitle}>
-            {AttributionText.userContent.title}
-          </Text>
-          <Text variant="bodyMedium">
-            AttributionText.userContent.description{' '}
-            <Text
-              style={styles.link}
-              onPress={() => openURL(AttributionText.userContent.contactEmail)}
-            >
-              contact us
-            </Text>
-            .
-          </Text>
-        </Card.Content>
-      </Card>
-    </ScrollView>
+          <Card style={styles.card}>
+            <Card.Content>
+              <Text variant="titleLarge" style={styles.cardTitle}>
+                {AttributionText.userContent.title}
+              </Text>
+              <Text variant="bodyMedium">
+                AttributionText.userContent.description{' '}
+                <Text
+                  style={styles.link}
+                  onPress={() =>
+                    openURL(AttributionText.userContent.contactEmail)
+                  }
+                >
+                  contact us
+                </Text>
+                .
+              </Text>
+            </Card.Content>
+          </Card>
+        </ScrollView>
+      </PatternBackground>
+    </>
   );
 };
 
@@ -110,5 +130,8 @@ const styles = StyleSheet.create({
   footerText: {
     marginTop: 5,
     fontSize: 12,
+  },
+  backgroundContainer: {
+    flex: 1,
   },
 });

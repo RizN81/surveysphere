@@ -41,3 +41,11 @@ export const DisclaimerPatterStyle = {
   patternSize: 100,
   randomSizes: false,
 };
+export const AttributionPatterStyle = {
+  backgroundColor: '#3D74B6',
+  patternColor: '#FFFFFF',
+  patternType: PatternType.LINES,
+  patternOpacity: 0.15,
+  patternSize: 24,
+  randomSizes: false,
+};
