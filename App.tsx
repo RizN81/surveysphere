@@ -19,6 +19,8 @@ import { AuthProvider, useAuth } from './src/auth/AuthContext';
 import { DrawerContent } from './src/components/Drawer/DrawerContent';
 import { ModalContextProvider } from './src/components/Modal/ModalContext';
 import { AboutScreen } from './src/screens/AboutScreen';
+import AttributionPage from './src/screens/AttributionPage';
+import { DisclaimerScreen } from './src/screens/DisclaimerScreen';
 import { FormScreen } from './src/screens/FormScreen';
 import HomeScreen from './src/screens/HomeScreen';
 import LoginScreen from './src/screens/LoginScreen';
@@ -26,6 +28,7 @@ import { ProfileScreen } from './src/screens/ProfileScreen';
 import { SettingsScreen } from './src/screens/SettingsScreen';
 import SignupScreen from './src/screens/SignupScreen';
 import SplashScreen from './src/screens/SpalshScreen';
+import TermsAndConditionsPage from './src/screens/TermsAndConditionsPage';
 import WelcomeScreen from './src/screens/WelcomeScreen';
 import { welcomeStyles } from './src/styles/commonStyles';
 import { DarkTheme, LightTheme } from './src/styles/Themes';
@@ -81,6 +84,31 @@ const AuthenticatedNavigator: React.FC = () => {
         name="Form"
         component={FormScreen}
         options={{ title: 'Form', drawerLabel: 'Form' }}
+      />
+      <Drawer.Screen
+        name="TermsAndConditions"
+        component={TermsAndConditionsPage}
+        options={{
+          title: 'TermsAndConditions',
+          drawerLabel: 'TermsAndConditions',
+        }}
+      />
+
+      <Drawer.Screen
+        name="Attribution"
+        component={AttributionPage}
+        options={{
+          title: 'Attribution',
+          drawerLabel: 'Attribution',
+        }}
+      />
+      <Drawer.Screen
+        name="Disclaimer"
+        component={DisclaimerScreen}
+        options={{
+          title: 'Disclaimer',
+          drawerLabel: 'Disclaimer',
+        }}
       />
     </Drawer.Navigator>
   );

@@ -40,7 +40,7 @@ export const DarkTheme: MD3Theme = {
 
 export const COLORS_LIGHT: Colors = {
   secondary: '#212427',
-  primary: '#F5F5F5',
+  primary: '#6200ee',
   Blue: '#2196F3',
   Light_Green: '#7BE495',
   Coral_Red: '#F96D6F',

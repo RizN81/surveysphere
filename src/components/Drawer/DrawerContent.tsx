@@ -116,7 +116,7 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
               )}
               label="Terms And Conditions"
               labelStyle={{ color: colors.drawerItemActiveLabel }}
-              onPress={() => props.navigation.navigate('TermsAndCondtion')}
+              onPress={() => props.navigation.navigate('TermsAndConditions')}
             />
             <DrawerItem
               activeBackgroundColor={colors.drawerActiveBackground}

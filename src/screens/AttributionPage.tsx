@@ -1,13 +1,22 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { Linking, ScrollView, StyleSheet } from 'react-native';
 import { Card, Text } from 'react-native-paper';
+import { ThemeContext } from '../../App';
 import { AttributionText } from '../constants/Messages';
+import { COLORS } from '../styles/Themes';
 
 const AttributionPage = () => {
   const openURL = (url: string) => Linking.openURL(url);
-
+  const { isDarkTheme } = useContext(ThemeContext);
+  const colorScheme = isDarkTheme ? 'dark' : 'light';
+  const colors = COLORS[colorScheme ?? 'dark'];
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView
+      contentContainerStyle={[
+        { backgroundColor: colors.drawerBackground },
+        styles.container,
+      ]}
+    >
       <Text variant="titleLarge" style={styles.pageTitle}>
         {AttributionText.pageTitle}
       </Text>
@@ -15,7 +24,9 @@ const AttributionPage = () => {
       <Text variant="bodyMedium" style={styles.introText}>
         {AttributionText.intro}
       </Text>
-
+      <Text variant="bodyMedium" style={styles.footerText}>
+        {AttributionText.lastUpdated}
+      </Text>
       <Card style={styles.card}>
         <Card.Content>
           <Text variant="titleLarge" style={styles.cardTitle}>
@@ -69,10 +80,6 @@ const AttributionPage = () => {
           </Text>
         </Card.Content>
       </Card>
-
-      <Text variant="bodyMedium" style={styles.footerText}>
-        {AttributionText.lastUpdated}
-      </Text>
     </ScrollView>
   );
 };
@@ -81,13 +88,14 @@ export default AttributionPage;
 const styles = StyleSheet.create({
   container: {
     padding: 20,
+    height: '100%',
   },
   pageTitle: {
     fontSize: 24,
-    marginBottom: 20,
+    marginBottom: 5,
   },
   introText: {
-    marginBottom: 10,
+    marginBottom: 5,
   },
   card: {
     marginVertical: 10,
@@ -100,8 +108,7 @@ const styles = StyleSheet.create({
     textDecorationLine: 'underline',
   },
   footerText: {
-    marginTop: 30,
+    marginTop: 5,
     fontSize: 12,
-    color: 'gray',
   },
 });

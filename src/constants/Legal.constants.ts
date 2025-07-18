@@ -50,7 +50,7 @@ Some content is publicly sourced or AI-generated and may not reflect the views o
       {
         title: '8. Contact Us',
         content:
-          'If you have any questions about these Terms, contact us at support@example.com.',
+          'If you have any questions about these Terms, contact us at code404canvas@gmail.com.',
       },
     ],
   },
