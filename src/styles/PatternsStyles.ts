@@ -32,3 +32,12 @@ export const TandCPatterStyle = {
   patternSize: 24,
   randomSizes: false,
 };
+
+export const DisclaimerPatterStyle = {
+  backgroundColor: '#641B2E',
+  patternColor: '#FFFFFF',
+  patternType: PatternType.WAVES,
+  patternOpacity: 0.15,
+  patternSize: 100,
+  randomSizes: false,
+};
