@@ -1,20 +1,21 @@
+import { DrawerNavigationProp } from '@react-navigation/drawer';
 import { useNavigation } from '@react-navigation/native';
 import React from 'react';
 import { ViewStyle } from 'react-native';
 import { Appbar } from 'react-native-paper';
-
+import { RootStackParamList } from '../../types/types';
 interface CustomHeaderProps {
   title?: string;
   style?: ViewStyle;
   onProfilePress?: () => void;
 }
-
+export type HomeScreenNavigationProp = DrawerNavigationProp<RootStackParamList>;
 const CustomHeader: React.FC<CustomHeaderProps> = ({
   title = '',
   style,
   onProfilePress,
 }) => {
-  const navigation = useNavigation();
+  const navigation = useNavigation<HomeScreenNavigationProp>();
 
   return (
     <Appbar.Header style={style}>

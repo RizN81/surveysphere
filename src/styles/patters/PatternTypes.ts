@@ -8,12 +8,20 @@ export interface BasePatternProps {
   randomSizes?: boolean;
 }
 
+export enum PatternType {
+  dots = 'dots',
+  lines = 'lines',
+  waves = 'waves',
+  triangles = 'triangles',
+  grid = 'grid',
+  circles = 'circles',
+}
 // Main component props interface
 export interface PatternBackgroundProps {
   children?: React.ReactNode;
   backgroundColor?: string;
   patternColor?: string;
-  patternType?: 'dots' | 'lines' | 'waves' | 'triangles' | 'grid' | 'circles';
+  patternType?: PatternType; //'dots' | 'lines' | 'waves' | 'triangles' | 'grid' | 'circles';
   patternOpacity?: number;
   patternSize?: number;
   randomSizes?: boolean;

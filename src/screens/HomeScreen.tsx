@@ -2,31 +2,30 @@ import React from 'react';
 import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import CustomHeader from '../components/Header/CustomHeader';
 import PatternBackground from '../styles/PatternBackground';
+import { HomePatterStyle } from '../styles/PatternsStyles';
 
 const HomeScreen = () => {
   return (
     <>
       <CustomHeader
         title="Dashboard"
-        style={{ backgroundColor: '#7B68EE' }}
+        style={{ backgroundColor: HomePatterStyle.backgroundColor }}
         onProfilePress={() => {}}
       />
       <SafeAreaView style={styles.safeArea}>
         {/* Headspace-style orange background with dots pattern */}
         <PatternBackground
-          backgroundColor="#7B68EE"
-          patternColor="#FFFFFF"
-          patternType="triangles"
-          patternOpacity={0.15}
-          patternSize={120}
-          randomSizes={true}
+          backgroundColor={HomePatterStyle.backgroundColor}
+          patternColor={HomePatterStyle.patternColor}
+          patternType={HomePatterStyle.patternType}
+          patternOpacity={HomePatterStyle.patternOpacity}
+          patternSize={HomePatterStyle.patternSize}
+          randomSizes={HomePatterStyle.randomSizes}
           style={styles.backgroundContainer}
         >
           <View style={styles.contentContainer}>
-            <Text style={styles.title}>Headspace</Text>
-            <Text style={styles.subtitle}>
-              Onboarding before first meditation session
-            </Text>
+            <Text style={styles.title}>Dashboard</Text>
+            <Text style={styles.subtitle}>Home Screen</Text>
           </View>
         </PatternBackground>
       </SafeAreaView>
