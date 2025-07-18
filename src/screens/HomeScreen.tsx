@@ -1,74 +1,27 @@
-/* eslint-disable react-native/no-inline-styles */
 import React from 'react';
-import { SafeAreaView, StyleSheet, View } from 'react-native';
-import SlantedButton from '../components/Buttons/SlantedButton';
+import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import PatternTemplate from '../styles/PatternTemplate';
 
 const HomeScreen = () => {
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: '#fff' }}>
-      <View
-        style={{
-          flex: 1,
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
+    <SafeAreaView style={styles.safeArea}>
+      {/* Headspace-style orange background with dots pattern */}
+      <PatternTemplate
+        backgroundColor="#7B68EE"
+        patternColor="#FFFFFF"
+        patternType="triangles"
+        patternOpacity={0.15}
+        patternSize={120}
+        randomSizes={true}
+        style={styles.backgroundContainer}
       >
-        <SlantedButton
-          title="DOWNLOAD"
-          icon="arrow-down"
-          onPress={() => console.log('Download pressed')}
-        />
-
-        {/* <CustomButton
-          title="DOWNLOAD"
-          leftColor="#E57373"
-          icon="arrow-down"
-          iconDirection="right"
-          onPress={function (event: GestureResponderEvent): void {
-            throw new Error('Function not implemented.');
-          }}
-        />
-
-        <CustomButton
-          icon="cog"
-          iconOnly
-          leftColor="#4FC3F7"
-          iconColor="#fff"
-          borderRadius={50}
-          onPress={function (event: GestureResponderEvent): void {
-            throw new Error('Function not implemented.');
-          }}
-        />
-
-        <CustomButton
-          title="OKAY"
-          textColor="#3CB371"
-          borderColor="#3CB371"
-          borderWidth={1}
-          leftColor="#fff"
-          showRight={false}
-          icon="check"
-          iconColor="#3CB371"
-          iconDirection="right"
-          onPress={function (event: GestureResponderEvent): void {
-            throw new Error('Function not implemented.');
-          }}
-        />
-
-        <CustomButton
-          title="MESSAGE"
-          textColor="#1ABC9C"
-          borderColor="#1ABC9C"
-          borderWidth={1}
-          leftColor="#fff"
-          showRight={false}
-          icon="email-outline"
-          iconColor="#1ABC9C"
-          onPress={function (event: GestureResponderEvent): void {
-            throw new Error('Function not implemented.');
-          }}
-        /> */}
-      </View>
+        <View style={styles.contentContainer}>
+          <Text style={styles.title}>Headspace</Text>
+          <Text style={styles.subtitle}>
+            Onboarding before first meditation session
+          </Text>
+        </View>
+      </PatternTemplate>
     </SafeAreaView>
   );
 };
@@ -85,5 +38,47 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: 'bold',
     color: '#333',
+  },
+  safeArea: {
+    flex: 1,
+  },
+  backgroundContainer: {
+    flex: 1,
+  },
+  contentContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  title: {
+    fontSize: 32,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    marginBottom: 8,
+  },
+  subtitle: {
+    fontSize: 18,
+    color: '#FFFFFF',
+    textAlign: 'center',
+    opacity: 0.9,
+  },
+  examplesContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    padding: 10,
+  },
+  exampleBox: {
+    width: '48%',
+    height: 120,
+    margin: '1%',
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  exampleText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '600',
   },
 });
