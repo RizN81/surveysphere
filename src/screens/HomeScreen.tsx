@@ -1,12 +1,12 @@
 import React from 'react';
 import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
-import PatternTemplate from '../styles/PatternTemplate';
+import PatternBackground from '../styles/PatternBackground';
 
 const HomeScreen = () => {
   return (
     <SafeAreaView style={styles.safeArea}>
       {/* Headspace-style orange background with dots pattern */}
-      <PatternTemplate
+      <PatternBackground
         backgroundColor="#7B68EE"
         patternColor="#FFFFFF"
         patternType="triangles"
@@ -21,7 +21,7 @@ const HomeScreen = () => {
             Onboarding before first meditation session
           </Text>
         </View>
-      </PatternTemplate>
+      </PatternBackground>
     </SafeAreaView>
   );
 };
