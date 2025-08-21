@@ -19,6 +19,8 @@ import { AuthProvider, useAuth } from './src/auth/AuthContext';
 import { DrawerContent } from './src/components/Drawer/DrawerContent';
 import { ModalContextProvider } from './src/components/Modal/ModalContext';
 import { AboutScreen } from './src/screens/AboutScreen';
+import AttributionPage from './src/screens/AttributionPage';
+import { DisclaimerScreen } from './src/screens/DisclaimerScreen';
 import { FormScreen } from './src/screens/FormScreen';
 import HomeScreen from './src/screens/HomeScreen';
 import LoginScreen from './src/screens/LoginScreen';
@@ -26,6 +28,7 @@ import { ProfileScreen } from './src/screens/ProfileScreen';
 import { SettingsScreen } from './src/screens/SettingsScreen';
 import SignupScreen from './src/screens/SignupScreen';
 import SplashScreen from './src/screens/SpalshScreen';
+import TermsAndConditionsPage from './src/screens/TermsAndConditionsPage';
 import WelcomeScreen from './src/screens/WelcomeScreen';
 import { welcomeStyles } from './src/styles/commonStyles';
 import { DarkTheme, LightTheme } from './src/styles/Themes';
@@ -41,15 +44,17 @@ export const ThemeContext = createContext({
 const AuthenticatedNavigator: React.FC = () => {
   return (
     <Drawer.Navigator
+      initialRouteName="Home"
       drawerContent={props => <DrawerContent {...props} />}
       screenOptions={{
-        headerShown: true,
+        headerShown: false,
         drawerStyle: {
-          backgroundColor: '#ffffff',
+          backgroundColor: '#161111ff',
           width: 280,
         },
         headerStyle: {
           backgroundColor: '#3b82f6',
+          height: 70,
         },
         headerTintColor: '#fff',
         headerTitleStyle: {
@@ -60,17 +65,29 @@ const AuthenticatedNavigator: React.FC = () => {
       <Drawer.Screen
         name="Home"
         component={HomeScreen}
-        options={{ title: 'Survey Sphere', drawerLabel: 'Home' }}
+        options={{
+          title: 'Survey Sphere',
+          headerStyle: {
+            backgroundColor: '#FF7F50',
+            height: 75,
+          },
+        }}
       />
       <Drawer.Screen
         name="Profile"
         component={ProfileScreen}
-        options={{ title: 'Profile', drawerLabel: 'Profile' }}
+        options={{
+          title: 'Profile',
+          drawerLabel: 'Profile',
+        }}
       />
       <Drawer.Screen
         name="Settings"
         component={SettingsScreen}
-        options={{ title: 'Settings', drawerLabel: 'Settings' }}
+        options={{
+          title: 'Settings',
+          drawerLabel: 'Settings',
+        }}
       />
       <Drawer.Screen
         name="About"
@@ -82,13 +99,38 @@ const AuthenticatedNavigator: React.FC = () => {
         component={FormScreen}
         options={{ title: 'Form', drawerLabel: 'Form' }}
       />
+      <Drawer.Screen
+        name="TermsAndConditions"
+        component={TermsAndConditionsPage}
+        options={{
+          title: 'T&C',
+          drawerLabel: 'TermsAndConditions',
+        }}
+      />
+
+      <Drawer.Screen
+        name="Attribution"
+        component={AttributionPage}
+        options={{
+          title: 'Attribution',
+          drawerLabel: 'Attribution',
+        }}
+      />
+      <Drawer.Screen
+        name="Disclaimer"
+        component={DisclaimerScreen}
+        options={{
+          title: 'Disclaimer',
+          drawerLabel: 'Disclaimer',
+        }}
+      />
     </Drawer.Navigator>
   );
 };
 
 const AppNavigator: React.FC = () => {
   const { user, loading } = useAuth();
-
+  console.log('AppNavigator ', user);
   if (loading) {
     return (
       <View style={styles.loadingContainer}>

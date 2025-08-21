@@ -7,8 +7,10 @@ import React, { useContext, useEffect, useState } from 'react';
 import { StyleSheet, Switch, View } from 'react-native';
 import { Avatar, Drawer, Text, TouchableRipple } from 'react-native-paper';
 import { ThemeContext } from '../../../App';
+import { useAuth } from '../../auth/AuthContext';
 import { User } from '../../common/interfaces/User';
 import { COLORS } from '../../styles/Themes';
+import { AppSettings } from '../../utility/AppSettings';
 import { UserProfile } from '../../utility/UserProfile';
 import {
   AboutIcon,
@@ -18,10 +20,8 @@ import {
   ProfileIcon,
   SettingsIcon,
   SignOutIcon,
-  SupportIcon,
   TermsAndCondtionIcon,
 } from './DrawerIcons';
-
 export const DrawerContent = (props: DrawerContentComponentProps) => {
   const { isDarkTheme, toggleTheme } = useContext(ThemeContext);
   const colorScheme = isDarkTheme ? 'dark' : 'light';
@@ -41,7 +41,6 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
         styles.drawerContent,
       ]}
     >
-      el
       <DrawerContentScrollView {...props}>
         <View style={styles.drawerContent}>
           {/* User Profile Section */}
@@ -67,6 +66,8 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
           {/* Navigation Items */}
           <Drawer.Section style={styles.drawerSection}>
             <DrawerItem
+              activeBackgroundColor={colors.drawerActiveBackground}
+              inactiveBackgroundColor={colors.drawerInactiveBackground}
               icon={({ size }) => (
                 <HomeIcon color={colors.drawerItemActiveIcon} size={size} />
               )}
@@ -75,6 +76,7 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
               onPress={() => props.navigation.navigate('Home')}
             />
             <DrawerItem
+              activeBackgroundColor={colors.drawerActiveBackground}
               icon={({ size }) => (
                 <ProfileIcon color={colors.drawerItemActiveIcon} size={size} />
               )}
@@ -91,17 +93,10 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
               labelStyle={{ color: colors.drawerItemActiveLabel }}
               onPress={() => props.navigation.navigate('Settings')}
             />
-            <DrawerItem
-              icon={({ size }) => (
-                <SupportIcon color={colors.drawerItemActiveIcon} size={size} />
-              )}
-              label="Support"
-              labelStyle={{ color: colors.drawerItemActiveLabel }}
-              onPress={() => props.navigation.navigate('Support')}
-            />
           </Drawer.Section>
           {/* About Section */}
           <Drawer.Section title="About">
+            activeBackgroundColor={colors.drawerActiveBackground}
             <DrawerItem
               icon={({ size }) => (
                 <TermsAndCondtionIcon
@@ -111,9 +106,10 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
               )}
               label="Terms And Conditions"
               labelStyle={{ color: colors.drawerItemActiveLabel }}
-              onPress={() => props.navigation.navigate('TermsAndCondtion')}
+              onPress={() => props.navigation.navigate('TermsAndConditions')}
             />
             <DrawerItem
+              activeBackgroundColor={colors.drawerActiveBackground}
               icon={({ size }) => (
                 <DisclaimerIcon
                   color={colors.drawerItemActiveIcon}
@@ -125,6 +121,7 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
               onPress={() => props.navigation.navigate('Disclaimer')}
             />
             <DrawerItem
+              activeBackgroundColor={colors.drawerActiveBackground}
               icon={({ size }) => (
                 <AttributionIcon
                   color={colors.drawerItemActiveIcon}
@@ -149,7 +146,9 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
           <Drawer.Section title="Preferences">
             <TouchableRipple onPress={toggleTheme}>
               <View style={styles.preference}>
-                <Text>Dark Theme</Text>
+                <Text style={{ color: colors.drawerItemActiveLabel }}>
+                  {isDarkTheme ? 'Dark Theme' : 'Light Theme '}
+                </Text>
                 <View pointerEvents="none">
                   <Switch value={isDarkTheme} />
                 </View>
@@ -166,8 +165,10 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
           )}
           label="Sign Out"
           labelStyle={{ color: colors.drawerItemActiveLabel }}
-          onPress={() => {
-            console.log('Sign out pressed');
+          onPress={async () => {
+            await UserProfile.clearUser();
+            await AppSettings.clearSettings();
+            await useAuth().signOut();
           }}
         />
       </Drawer.Section>
@@ -218,8 +219,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingVertical: 12,
-    paddingHorizontal: 16,
+    // paddingVertical: 10,
+    marginHorizontal: 10,
+    paddingHorizontal: 20,
   },
   screen: {
     flex: 1,

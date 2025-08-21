@@ -49,8 +49,12 @@ import { UserProfile } from '../../utility/UserProfile';
     onFinally: () => void,
   ) => {
     try {
-      await auth().signInWithEmailAndPassword(email.trim(), password);
+      await auth().signInWithEmailAndPassword(
+        email.trim().toLocaleLowerCase(),
+        password,
+      );
       const user = (await auth().currentUser) as User;
+      console.log('User Login ', user);
       if (user) await UserProfile.saveUser(user);
       ToastService.success('Success', 'Logged in successfully!');
       onSuccess();

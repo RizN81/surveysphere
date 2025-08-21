@@ -7,9 +7,7 @@ export class UserService {
     firebaseUser: FirebaseAuthTypes.User,
   ): Promise<User> {
     const userRef = firestore().collection('users').doc(firebaseUser.uid);
-    console.log('userRef ', userRef);
     const userDoc = await userRef.get();
-    console.log('userDoc ', userDoc.exists());
     if (!userDoc.exists()) {
       // Create new user record
       const newUser: User = {
@@ -32,4 +30,19 @@ export class UserService {
       };
     }
   }
+
+  static updateUserProfile = async (uid: string, data: Partial<User>) => {
+    try {
+      await firestore()
+        .collection('users')
+        .doc(uid)
+        .update({
+          ...data,
+          updatedAt: firestore.FieldValue.serverTimestamp(),
+        });
+    } catch (error) {
+      console.error('Failed to update profile:', error);
+      throw error;
+    }
+  };
 }

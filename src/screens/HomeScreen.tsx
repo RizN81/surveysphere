@@ -1,30 +1,35 @@
 import React from 'react';
-import { Alert, StyleSheet, Text, View } from 'react-native';
-import { useTheme } from 'react-native-paper';
-import CustomButton from '../components/Buttons/CustomButton';
+import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import CustomHeader from '../components/Header/CustomHeader';
+import PatternBackground from '../styles/PatternBackground';
+import { HomePatterStyle } from '../styles/PatternsStyles';
 
 const HomeScreen = () => {
-  const { colors } = useTheme();
   return (
-    <View style={[{ backgroundColor: colors.background }, styles.container]}>
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-        <CustomButton
-          title="DOWNLOAD"
-          backgroundColor="#e96e87"
-          icon="arrow-down"
-          onPress={() => Alert.alert('Download!')}
-        />
-        <CustomButton
-          title="UPLOAD"
-          backgroundColor="#4fc3f7"
-          icon="arrow-up"
-          onPress={() => Alert.alert('Upload!')}
-        />
-      </View>
-      <Text style={[{ color: colors.text }, styles.text]}>
-        Welcome to the Home Screen!
-      </Text>
-    </View>
+    <>
+      <CustomHeader
+        title="Dashboard"
+        style={{ backgroundColor: HomePatterStyle.backgroundColor }}
+        onProfilePress={() => {}}
+      />
+      <SafeAreaView style={styles.safeArea}>
+        {/* Headspace-style orange background with dots pattern */}
+        <PatternBackground
+          backgroundColor={HomePatterStyle.backgroundColor}
+          patternColor={HomePatterStyle.patternColor}
+          patternType={HomePatterStyle.patternType}
+          patternOpacity={HomePatterStyle.patternOpacity}
+          patternSize={HomePatterStyle.patternSize}
+          randomSizes={HomePatterStyle.randomSizes}
+          style={styles.backgroundContainer}
+        >
+          <View style={styles.contentContainer}>
+            <Text style={styles.title}>Dashboard</Text>
+            <Text style={styles.subtitle}>Home Screen</Text>
+          </View>
+        </PatternBackground>
+      </SafeAreaView>
+    </>
   );
 };
 
@@ -40,5 +45,47 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: 'bold',
     color: '#333',
+  },
+  safeArea: {
+    flex: 1,
+  },
+  backgroundContainer: {
+    flex: 1,
+  },
+  contentContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  title: {
+    fontSize: 32,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    marginBottom: 8,
+  },
+  subtitle: {
+    fontSize: 18,
+    color: '#FFFFFF',
+    textAlign: 'center',
+    opacity: 0.9,
+  },
+  examplesContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    padding: 10,
+  },
+  exampleBox: {
+    width: '48%',
+    height: 120,
+    margin: '1%',
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  exampleText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '600',
   },
 });
