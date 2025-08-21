@@ -56,9 +56,11 @@ export default function SignupScreen({ navigation }: SignupProps) {
         source={require('../../assets/loginsignup.json')}
         autoPlay
         loop
+        useNativeLooping={true}
+        resizeMode="contain"
         style={commonStyles.lottieView}
       />
-      <Text style={commonStyles.title}>Create Account</Text>
+      <Text style={commonStyles.title}>Welcome to us</Text>
 
       <TextInput
         label="Full Name"

@@ -44,6 +44,7 @@ export const ThemeContext = createContext({
 const AuthenticatedNavigator: React.FC = () => {
   return (
     <Drawer.Navigator
+      initialRouteName="Home"
       drawerContent={props => <DrawerContent {...props} />}
       screenOptions={{
         headerShown: false,
@@ -129,7 +130,7 @@ const AuthenticatedNavigator: React.FC = () => {
 
 const AppNavigator: React.FC = () => {
   const { user, loading } = useAuth();
-
+  console.log('AppNavigator ', user);
   if (loading) {
     return (
       <View style={styles.loadingContainer}>

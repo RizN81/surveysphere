@@ -49,7 +49,7 @@ export default function LoginScreen({ navigation }: LoginProps) {
     await LoginUtils.handleLogin(
       email,
       password,
-      () => navigation.replace('Home'),
+      () =>navigation.replace('Main', { screen: 'Home' }),
       () => setLoading(false),
     );
   };
@@ -88,7 +88,8 @@ export default function LoginScreen({ navigation }: LoginProps) {
           label="Email"
           value={email}
           onChangeText={setEmail}
-          left={<TextInput.Icon icon="email" />}
+          left={<TextInput.Icon icon="email" color={'#000000'} />}
+          textColor="#000000"
           style={commonStyles.input}
         />
         <TextInput
@@ -96,7 +97,8 @@ export default function LoginScreen({ navigation }: LoginProps) {
           value={password}
           onChangeText={setPassword}
           secureTextEntry
-          left={<TextInput.Icon icon="lock" />}
+          left={<TextInput.Icon icon="lock" color={'#000000'} />}
+          textColor="#000000"
           style={commonStyles.input}
         />
         <TouchableOpacity>

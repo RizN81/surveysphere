@@ -1,7 +1,7 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { GestureResponderEvent, ViewStyle } from 'react-native';
-import { RootStackParamList } from './types';
+import { AuthenticatedDrawerParamList, RootStackParamList } from './types';
 
 export type LoginProps = NativeStackScreenProps<RootStackParamList, 'Login'>;
 export type SignupProps = NativeStackScreenProps<RootStackParamList, 'Signup'>;
@@ -9,7 +9,10 @@ export type WelcomeProps = NativeStackScreenProps<
   RootStackParamList,
   'Welcome'
 >;
-export type HomeProps = NativeStackScreenProps<RootStackParamList, 'Home'>;
+export type HomeProps = NativeStackScreenProps<
+  AuthenticatedDrawerParamList,
+  'Home'
+>;
 export type SplashProps = {
   navigation: StackNavigationProp<any, any>;
 };

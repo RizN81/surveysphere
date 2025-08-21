@@ -7,8 +7,10 @@ import React, { useContext, useEffect, useState } from 'react';
 import { StyleSheet, Switch, View } from 'react-native';
 import { Avatar, Drawer, Text, TouchableRipple } from 'react-native-paper';
 import { ThemeContext } from '../../../App';
+import { useAuth } from '../../auth/AuthContext';
 import { User } from '../../common/interfaces/User';
 import { COLORS } from '../../styles/Themes';
+import { AppSettings } from '../../utility/AppSettings';
 import { UserProfile } from '../../utility/UserProfile';
 import {
   AboutIcon,
@@ -20,7 +22,6 @@ import {
   SignOutIcon,
   TermsAndCondtionIcon,
 } from './DrawerIcons';
-
 export const DrawerContent = (props: DrawerContentComponentProps) => {
   const { isDarkTheme, toggleTheme } = useContext(ThemeContext);
   const colorScheme = isDarkTheme ? 'dark' : 'light';
@@ -40,7 +41,6 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
         styles.drawerContent,
       ]}
     >
-      el
       <DrawerContentScrollView {...props}>
         <View style={styles.drawerContent}>
           {/* User Profile Section */}
@@ -165,8 +165,10 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
           )}
           label="Sign Out"
           labelStyle={{ color: colors.drawerItemActiveLabel }}
-          onPress={() => {
-            console.log('Sign out pressed');
+          onPress={async () => {
+            await UserProfile.clearUser();
+            await AppSettings.clearSettings();
+            await useAuth().signOut();
           }}
         />
       </Drawer.Section>

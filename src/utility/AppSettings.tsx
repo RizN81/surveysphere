@@ -29,4 +29,8 @@ export class AppSettings {
   static async getThemeMode() {
     return await AsyncStorage.getItem(AppSettings.THEME_MODE);
   }
+  static async clearSettings() {
+    await AsyncStorage.removeItem(AppSettings.DISCLAIMER_ACCEPTED);
+    await AsyncStorage.removeItem(AppSettings.THEME_MODE);
+  }
 }

@@ -1,9 +1,18 @@
 import { StyleSheet, Text, View } from 'react-native';
+import CustomHeader from '../components/Header/CustomHeader';
+import { AttributionPatterStyle } from '../styles/PatternsStyles';
 
 export const AboutScreen = () => (
-  <View style={styles.screen}>
-    <Text style={styles.screenText}>About Screen</Text>
-  </View>
+  <>
+    <CustomHeader
+      title="Attribution"
+      style={{ backgroundColor: AttributionPatterStyle.backgroundColor }}
+      onProfilePress={() => {}}
+    />
+    <View style={styles.screen}>
+      <Text style={styles.screenText}>About Screen</Text>
+    </View>
+  </>
 );
 const styles = StyleSheet.create({
   screen: {
