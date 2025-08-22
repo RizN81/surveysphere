@@ -22,7 +22,6 @@ import {
   SignOutIcon,
   TermsAndCondtionIcon,
 } from './DrawerIcons';
-const { signOut } = useAuth();
 export const DrawerContent = (props: DrawerContentComponentProps) => {
   const { isDarkTheme, toggleTheme } = useContext(ThemeContext);
   const colorScheme = isDarkTheme ? 'dark' : 'light';
@@ -34,12 +33,7 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
     };
     getUserDetails();
   }, []);
-  const signOutUser = async () => {
-    await UserProfile.clearUser();
-    await AppSettings.clearSettings();
-    await signOut();
-    console.log('Signout Done');
-  };
+
   return (
     <View
       style={[
@@ -171,7 +165,11 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
           )}
           label="Sign Out"
           labelStyle={{ color: colors.drawerItemActiveLabel }}
-          onPress={signOutUser}
+          onPress={async () => {
+            await UserProfile.clearUser();
+            await AppSettings.clearSettings();
+            await useAuth().signOut();
+          }}
         />
       </Drawer.Section>
     </View>
@@ -213,10 +211,9 @@ const styles = StyleSheet.create({
     marginTop: 15,
   },
   bottomDrawerSection: {
-    marginBottom: 55,
+    marginBottom: 15,
     borderTopColor: '#f4f4f4',
-    borderTopWidth: 0,
-    marginLeft: 15,
+    borderTopWidth: 1,
   },
   preference: {
     flexDirection: 'row',
