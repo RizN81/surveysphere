@@ -1,27 +1,29 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { LinearGradient } from 'react-native-linear-gradient'; // or react-native-linear-gradient
+import { Text, View } from 'react-native';
+import { LinearGradient } from 'react-native-linear-gradient';
+import { TextStyle, ViewStyle } from 'react-native/types_generated/index';
+import { UserAvatarProps } from '../../common/interfaces/User';
 
-const UserAvatar = ({
+const UserAvatar: React.FC<UserAvatarProps> = ({
   username,
   size = 40,
-  style = 'initials', // 'initials', 'colored', 'gradient'
+  style = 'initials',
   textStyle = {},
   containerStyle = {},
 }) => {
   // Generate initials from username
-  const getInitials = name => {
+  const getInitials = (name: string): string => {
     if (!name) return '?';
     return name
       .split(' ')
-      .map(word => word.charAt(0))
+      .map((word: string) => word.charAt(0))
       .join('')
       .toUpperCase()
       .slice(0, 2);
   };
 
   // Generate consistent color from username
-  const getColorFromUsername = name => {
+  const getColorFromUsername = (name: string): string => {
     if (!name) return '#6B7280';
 
     let hash = 0;
@@ -52,7 +54,7 @@ const UserAvatar = ({
   };
 
   // Generate gradient colors
-  const getGradientColors = name => {
+  const getGradientColors = (name: string): [string, string] => {
     if (!name) return ['#6B7280', '#9CA3AF'];
 
     const color1 = getColorFromUsername(name);
@@ -62,7 +64,7 @@ const UserAvatar = ({
 
   const initials = getInitials(username);
 
-  const baseContainerStyle = {
+  const baseContainerStyle: ViewStyle = {
     width: size,
     height: size,
     borderRadius: size / 2,
@@ -71,7 +73,7 @@ const UserAvatar = ({
     ...containerStyle,
   };
 
-  const baseTextStyle = {
+  const baseTextStyle: TextStyle = {
     fontSize: size * 0.4,
     fontWeight: '600',
     color: 'white',
@@ -117,126 +119,5 @@ const UserAvatar = ({
 
   return renderAvatar();
 };
-
-// Demo component showing different avatar styles
-const AvatarDemo = () => {
-  const usernames = [
-    'John Doe',
-    'Sarah Smith',
-    'alex_jones',
-    'mary.wilson',
-    'CodeMaster99',
-    'jane',
-    'developer123',
-  ];
-
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Username Avatar Generator</Text>
-
-      {/* Size variations */}
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Different Sizes</Text>
-        <View style={styles.row}>
-          <UserAvatar username="John Doe" size={32} style="colored" />
-          <UserAvatar username="John Doe" size={48} style="colored" />
-          <UserAvatar username="John Doe" size={64} style="colored" />
-          <UserAvatar username="John Doe" size={80} style="colored" />
-        </View>
-      </View>
-
-      {/* Style variations */}
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Different Styles</Text>
-        <View style={styles.styleRow}>
-          <View style={styles.styleItem}>
-            <UserAvatar username="Sarah Smith" size={60} style="initials" />
-            <Text style={styles.styleLabel}>Initials</Text>
-          </View>
-          <View style={styles.styleItem}>
-            <UserAvatar username="Sarah Smith" size={60} style="colored" />
-            <Text style={styles.styleLabel}>Colored</Text>
-          </View>
-          <View style={styles.styleItem}>
-            <UserAvatar username="Sarah Smith" size={60} style="gradient" />
-            <Text style={styles.styleLabel}>Gradient</Text>
-          </View>
-        </View>
-      </View>
-
-      {/* Multiple users */}
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Multiple Users (Colored Style)</Text>
-        <View style={styles.grid}>
-          {usernames.map((username, index) => (
-            <View key={index} style={styles.gridItem}>
-              <UserAvatar username={username} size={56} style="colored" />
-              <Text style={styles.username} numberOfLines={1}>
-                {username}
-              </Text>
-            </View>
-          ))}
-        </View>
-      </View>
-    </View>
-  );
-};
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 20,
-    backgroundColor: '#fff',
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 30,
-    color: '#1F2937',
-    textAlign: 'center',
-  },
-  section: {
-    marginBottom: 30,
-  },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: '600',
-    marginBottom: 15,
-    color: '#374151',
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 15,
-  },
-  styleRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-  },
-  styleItem: {
-    alignItems: 'center',
-  },
-  styleLabel: {
-    fontSize: 12,
-    color: '#6B7280',
-    marginTop: 8,
-  },
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-  },
-  gridItem: {
-    width: '22%',
-    alignItems: 'center',
-    marginBottom: 15,
-  },
-  username: {
-    fontSize: 12,
-    color: '#6B7280',
-    marginTop: 8,
-    textAlign: 'center',
-  },
-});
 
 export default UserAvatar;

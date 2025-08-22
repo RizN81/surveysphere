@@ -34,14 +34,11 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
   useEffect(() => {
     const getUserDetails = async () => {
       setUser(await UserProfile.getUser());
-      console.log('User Photo', user);
     };
     getUserDetails();
   }, []);
 
   const signOutUser = async () => {
-    // await UserProfile.clearUser();
-    // await AppSettings.clearSettings();
     await signOut();
   };
 

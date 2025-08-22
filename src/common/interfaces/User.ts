@@ -1,3 +1,5 @@
+import { TextStyle, ViewStyle } from 'react-native';
+
 export interface User {
   uid: string;
   email: string | null;
@@ -19,4 +21,11 @@ export interface SignupData {
   email: string;
   password: string;
   confirmPassword: string;
+}
+export interface UserAvatarProps {
+  username: string;
+  size?: number;
+  style?: 'initials' | 'colored' | 'gradient';
+  textStyle?: TextStyle;
+  containerStyle?: ViewStyle;
 }
