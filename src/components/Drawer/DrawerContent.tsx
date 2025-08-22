@@ -22,42 +22,37 @@ import {
   SignOutIcon,
   TermsAndCondtionIcon,
 } from './DrawerIcons';
-const { signOut } = useAuth();
+
 export const DrawerContent = (props: DrawerContentComponentProps) => {
   const { isDarkTheme, toggleTheme } = useContext(ThemeContext);
+  const { signOut } = useAuth();
+
   const colorScheme = isDarkTheme ? 'dark' : 'light';
-  const colors = COLORS[colorScheme ?? 'dark'];
+  const colors = COLORS[colorScheme];
   const [user, setUser] = useState<User | null>(null);
+
   useEffect(() => {
     const getUserDetails = async () => {
       setUser(await UserProfile.getUser());
     };
     getUserDetails();
   }, []);
+
   const signOutUser = async () => {
     await UserProfile.clearUser();
     await AppSettings.clearSettings();
     await signOut();
     console.log('Signout Done');
   };
+
   return (
-    <View
-      style={[
-        { backgroundColor: colors.drawerBackground },
-        styles.drawerContent,
-      ]}
-    >
-      <DrawerContentScrollView {...props}>
-        <View style={styles.drawerContent}>
-          {/* User Profile Section */}
+    <DrawerContentScrollView {...props} contentContainerStyle={{ flexGrow: 1 }}>
+      <View style={{ flex: 1, justifyContent: 'space-between' }}>
+        <View>
+          {/* User Info */}
           <View style={styles.userInfoSection}>
             <View style={styles.drawerView}>
-              <Avatar.Image
-                source={{
-                  uri: user?.photoURL,
-                }}
-                size={50}
-              />
+              <Avatar.Image source={{ uri: user?.photoURL }} size={50} />
               <View style={styles.drawerViewSec}>
                 <Text variant="titleLarge" style={styles.title}>
                   {user?.displayName ?? user?.name ?? ''}
@@ -72,8 +67,6 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
           {/* Navigation Items */}
           <Drawer.Section style={styles.drawerSection}>
             <DrawerItem
-              activeBackgroundColor={colors.drawerActiveBackground}
-              inactiveBackgroundColor={colors.drawerInactiveBackground}
               icon={({ size }) => (
                 <HomeIcon color={colors.drawerItemActiveIcon} size={size} />
               )}
@@ -82,7 +75,6 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
               onPress={() => props.navigation.navigate('Home')}
             />
             <DrawerItem
-              activeBackgroundColor={colors.drawerActiveBackground}
               icon={({ size }) => (
                 <ProfileIcon color={colors.drawerItemActiveIcon} size={size} />
               )}
@@ -90,7 +82,6 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
               labelStyle={{ color: colors.drawerItemActiveLabel }}
               onPress={() => props.navigation.navigate('Profile')}
             />
-
             <DrawerItem
               icon={({ size }) => (
                 <SettingsIcon color={colors.drawerItemActiveIcon} size={size} />
@@ -100,9 +91,9 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
               onPress={() => props.navigation.navigate('Settings')}
             />
           </Drawer.Section>
+
           {/* About Section */}
           <Drawer.Section title="About">
-            activeBackgroundColor={colors.drawerActiveBackground}
             <DrawerItem
               icon={({ size }) => (
                 <TermsAndCondtionIcon
@@ -115,7 +106,6 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
               onPress={() => props.navigation.navigate('TermsAndConditions')}
             />
             <DrawerItem
-              activeBackgroundColor={colors.drawerActiveBackground}
               icon={({ size }) => (
                 <DisclaimerIcon
                   color={colors.drawerItemActiveIcon}
@@ -127,7 +117,6 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
               onPress={() => props.navigation.navigate('Disclaimer')}
             />
             <DrawerItem
-              activeBackgroundColor={colors.drawerActiveBackground}
               icon={({ size }) => (
                 <AttributionIcon
                   color={colors.drawerItemActiveIcon}
@@ -148,12 +137,12 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
             />
           </Drawer.Section>
 
-          {/* Preferences Section */}
+          {/* Preferences */}
           <Drawer.Section title="Preferences">
             <TouchableRipple onPress={toggleTheme}>
               <View style={styles.preference}>
                 <Text style={{ color: colors.drawerItemActiveLabel }}>
-                  {isDarkTheme ? 'Dark Theme' : 'Light Theme '}
+                  {isDarkTheme ? 'Dark Theme' : 'Light Theme'}
                 </Text>
                 <View pointerEvents="none">
                   <Switch value={isDarkTheme} />
@@ -162,77 +151,37 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
             </TouchableRipple>
           </Drawer.Section>
         </View>
-      </DrawerContentScrollView>
-      {/* Sign Out Section */}
-      <Drawer.Section style={styles.bottomDrawerSection}>
-        <DrawerItem
-          icon={({ size }) => (
-            <SignOutIcon color={colors.drawerItemActiveIcon} size={size} />
-          )}
-          label="Sign Out"
-          labelStyle={{ color: colors.drawerItemActiveLabel }}
-          onPress={signOutUser}
-        />
-      </Drawer.Section>
-    </View>
+
+        {/* Sign Out Section */}
+        <Drawer.Section style={styles.bottomDrawerSection}>
+          <DrawerItem
+            icon={({ size }) => (
+              <SignOutIcon color={colors.drawerItemActiveIcon} size={size} />
+            )}
+            label="Sign Out"
+            labelStyle={{ color: colors.drawerItemActiveLabel }}
+            onPress={signOutUser}
+          />
+        </Drawer.Section>
+      </View>
+    </DrawerContentScrollView>
   );
 };
+
 const styles = StyleSheet.create({
-  drawerContent: {
-    flex: 1,
-  },
+  drawerContent: { flex: 1 },
   drawerView: { flexDirection: 'row', marginTop: 15 },
   drawerViewSec: { marginLeft: 15, flexDirection: 'column' },
-  userInfoSection: {
-    paddingLeft: 20,
-  },
-  title: {
-    fontSize: 16,
-    marginTop: 3,
-    fontWeight: 'bold',
-  },
-  caption: {
-    fontSize: 14,
-    lineHeight: 14,
-  },
-  row: {
-    marginTop: 20,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  section: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginRight: 15,
-  },
-  paragraph: {
-    fontWeight: 'bold',
-    marginRight: 3,
-  },
-  drawerSection: {
-    marginTop: 15,
-  },
-  bottomDrawerSection: {
-    marginBottom: 55,
-    borderTopColor: '#f4f4f4',
-    borderTopWidth: 0,
-    marginLeft: 15,
-  },
+  userInfoSection: { paddingLeft: 20, marginBottom: 15 },
+  title: { fontSize: 16, marginTop: 3, fontWeight: 'bold' },
+  caption: { fontSize: 14, lineHeight: 14 },
+  drawerSection: { marginTop: 15 },
+  bottomDrawerSection: { borderTopWidth: 0, marginLeft: 15, marginBottom: 15 },
   preference: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    // paddingVertical: 10,
     marginHorizontal: 10,
     paddingHorizontal: 20,
-  },
-  screen: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  screenText: {
-    fontSize: 18,
-    fontWeight: 'bold',
   },
 });

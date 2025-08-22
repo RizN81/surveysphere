@@ -2,7 +2,6 @@ import React, { useContext } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Card, Text } from 'react-native-paper';
 import { responsiveFontSize } from 'react-native-responsive-dimensions';
-import { v4 as uuidv4 } from 'uuid';
 import { ThemeContext } from '../../App';
 import CustomHeader from '../components/Header/CustomHeader';
 import { LEGAL_TEXT } from '../constants/Legal.constants';
@@ -39,18 +38,12 @@ const TermsAndConditionsPage = () => {
           </Text>
         </View>
         <ScrollView contentContainerStyle={styles.container}>
-          {LEGAL_TEXT.terms.sections.map((section, _index) => (
-            <Card style={styles.card}>
+          {LEGAL_TEXT.terms.sections.map((section, index) => (
+            <Card style={styles.card} key={index}>
               <Card.Content>
-                <View key={uuidv4()} style={styles.section}>
-                  <Text style={styles.sectionTitle} key={uuidv4()}>
-                    {section.title}
-                  </Text>
-                  <Text
-                    variant="bodyMedium"
-                    style={styles.sectionContent}
-                    key={uuidv4()}
-                  >
+                <View style={styles.section}>
+                  <Text style={styles.sectionTitle}>{section.title}</Text>
+                  <Text variant="bodyMedium" style={styles.sectionContent}>
                     {section.content}
                   </Text>
                 </View>
