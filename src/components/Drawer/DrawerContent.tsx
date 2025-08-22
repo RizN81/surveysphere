@@ -10,7 +10,6 @@ import { ThemeContext } from '../../../App';
 import { useAuth } from '../../auth/AuthContext';
 import { User } from '../../common/interfaces/User';
 import { COLORS } from '../../styles/Themes';
-import { AppSettings } from '../../utility/AppSettings';
 import { UserProfile } from '../../utility/UserProfile';
 import {
   AboutIcon,
@@ -39,8 +38,8 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
   }, []);
 
   const signOutUser = async () => {
-    await UserProfile.clearUser();
-    await AppSettings.clearSettings();
+    // await UserProfile.clearUser();
+    // await AppSettings.clearSettings();
     await signOut();
     console.log('Signout Done');
   };

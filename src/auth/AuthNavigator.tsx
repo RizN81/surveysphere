@@ -19,7 +19,7 @@ export const AuthenticatedNavigator: React.FC = () => {
   return (
     <Drawer.Navigator
       initialRouteName="Home"
-      drawerContent={props => <DrawerContent children={undefined} {...props} />}
+      drawerContent={props => <DrawerContent {...props} />}
       screenOptions={{
         headerShown: false,
         drawerStyle: {

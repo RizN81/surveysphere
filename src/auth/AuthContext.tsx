@@ -9,12 +9,13 @@ import React, {
 import { AuthContextType } from '../common/interfaces/AuthContextType';
 import { User } from '../common/interfaces/User';
 import { UserService } from '../services/User.service';
+import { AppSettings } from '../utility/AppSettings';
+import { UserProfile } from '../utility/UserProfile';
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
-  console.log('useAuth ', context);
   if (context === undefined) {
     throw new Error('useAuth must be used within an AuthProvider');
   }
@@ -34,15 +35,18 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       try {
         const currentUser = await UserService.getOrCreateUser(firebaseUser);
         setUser(currentUser);
+        await UserProfile.saveUser(currentUser);
         return currentUser;
       } catch (error) {
         console.error('Error getting or creating user:', error);
-        return {
+        const fallbackUser: User = {
           uid: firebaseUser.uid,
           email: firebaseUser.email,
           name: firebaseUser.displayName ?? '',
           displayName: firebaseUser.displayName ?? '',
         };
+        await UserProfile.saveUser(fallbackUser);
+        return fallbackUser;
       }
     },
     [],
@@ -51,29 +55,43 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const refreshUser = async () => {
     const currentUser = auth().currentUser;
     if (currentUser) {
-      const userData = await getUserData(currentUser);
-      setUser(userData ?? null);
+      console.log('🔄 Refreshing user...');
+      await getUserData(currentUser);
     }
   };
-
   const signOut = async () => {
     try {
-      await auth().signOut();
+      const currentUser = auth().currentUser;
+      if (!currentUser) {
+      } else {
+        await auth().signOut();
+      }
+
+      // Clear local session data
+      await UserProfile.clearUser();
+      await AppSettings.clearSettings();
+      setUser(null);
     } catch (error) {
       console.error('Error signing out:', error);
-      throw error;
     }
   };
 
   useEffect(() => {
     const unsubscribe = auth().onAuthStateChanged(async firebaseUser => {
-      if (firebaseUser) {
-        const userData = await getUserData(firebaseUser);
-        setUser(userData ?? null);
-      } else {
-        setUser(null);
+      try {
+        if (firebaseUser) {
+          await getUserData(firebaseUser);
+        } else {
+          const storedUser = await UserProfile.getUser();
+          if (storedUser) {
+            setUser(storedUser);
+          } else {
+            setUser(null);
+          }
+        }
+      } finally {
+        setLoading(false);
       }
-      setLoading(false);
     });
 
     return unsubscribe;
