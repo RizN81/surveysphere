@@ -9,6 +9,7 @@ import { FormScreen } from '../screens/FormScreen';
 import HomeScreen from '../screens/HomeScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
+import { SurveyScreen } from '../screens/SurveyScreen';
 import TermsAndConditionsPage from '../screens/TermsAndConditionsPage';
 
 const Drawer = createDrawerNavigator();
@@ -66,6 +67,11 @@ export const AuthenticatedNavigator: React.FC = () => {
         name="Form"
         component={FormScreen}
         options={{ title: 'Form' }}
+      />
+      <Drawer.Screen
+        name="Surveys"
+        component={SurveyScreen}
+        options={{ title: 'Surveys' }}
       />
       <Drawer.Screen
         name="TermsAndConditions"

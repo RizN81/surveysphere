@@ -1,4 +1,5 @@
 import AntDesign from 'react-native-vector-icons/AntDesign';
+import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 export interface IconProps {
@@ -19,6 +20,9 @@ export const BookmarkIcon = ({ color, size }: IconProps) => (
 
 export const SettingsIcon = ({ color, size }: IconProps) => (
   <Ionicons name="settings-outline" color={color} size={size} />
+);
+export const SurveyIcon = ({ color, size }: IconProps) => (
+  <FontAwesome name="wpforms" color={color} size={size} />
 );
 
 export const SupportIcon = ({ color, size }: IconProps) => (

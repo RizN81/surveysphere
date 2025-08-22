@@ -16,6 +16,7 @@ export type AuthenticatedDrawerParamList = {
   Form: undefined;
   Attribution: undefined;
   TermsAndConditionsPage: undefined;
+  Surveys: undefined;
 };
 export type RootStackParamList = {
   // Auth flow screens

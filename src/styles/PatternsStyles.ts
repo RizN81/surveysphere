@@ -49,3 +49,12 @@ export const AttributionPatterStyle = {
   patternSize: 24,
   randomSizes: false,
 };
+
+export const SurveysPatterStyle = {
+  backgroundColor: '#f66',
+  patternColor: '#ffffff',
+  patternType: PatternType.DOTS,
+  patternOpacity: 0.15,
+  patternSize: 80,
+  randomSizes: true,
+};
