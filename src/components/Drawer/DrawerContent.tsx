@@ -5,12 +5,13 @@ import {
 } from '@react-navigation/drawer';
 import React, { useContext, useEffect, useState } from 'react';
 import { StyleSheet, Switch, View } from 'react-native';
-import { Avatar, Drawer, Text, TouchableRipple } from 'react-native-paper';
+import { Drawer, Text, TouchableRipple } from 'react-native-paper';
 import { ThemeContext } from '../../../App';
 import { useAuth } from '../../auth/AuthContext';
 import { User } from '../../common/interfaces/User';
 import { COLORS } from '../../styles/Themes';
 import { UserProfile } from '../../utility/UserProfile';
+import UserAvatar from '../Avatar/UserAvatar';
 import {
   AboutIcon,
   AttributionIcon,
@@ -33,6 +34,7 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
   useEffect(() => {
     const getUserDetails = async () => {
       setUser(await UserProfile.getUser());
+      console.log('User Photo', user);
     };
     getUserDetails();
   }, []);
@@ -41,7 +43,6 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
     // await UserProfile.clearUser();
     // await AppSettings.clearSettings();
     await signOut();
-    console.log('Signout Done');
   };
 
   return (
@@ -51,7 +52,12 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
           {/* User Info */}
           <View style={styles.userInfoSection}>
             <View style={styles.drawerView}>
-              <Avatar.Image source={{ uri: user?.photoURL }} size={50} />
+              {/* <Avatar.Image source={{ uri: user?.photoURL }} size={50} /> */}
+              <UserAvatar
+                username={user?.displayName ?? user?.name ?? ''}
+                size={50}
+                style="gradient"
+              />
               <View style={styles.drawerViewSec}>
                 <Text variant="titleLarge" style={styles.title}>
                   {user?.displayName ?? user?.name ?? ''}
