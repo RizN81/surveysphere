@@ -1,7 +1,6 @@
 import React from 'react';
-import { Text, View } from 'react-native';
+import { Text, TextStyle, View, ViewStyle } from 'react-native';
 import { LinearGradient } from 'react-native-linear-gradient';
-import { TextStyle, ViewStyle } from 'react-native/types_generated/index';
 import { UserAvatarProps } from '../../common/interfaces/User';
 
 const UserAvatar: React.FC<UserAvatarProps> = ({
