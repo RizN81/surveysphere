@@ -1,6 +1,10 @@
 import { getApp } from '@react-native-firebase/app';
 import { FirebaseAuthTypes } from '@react-native-firebase/auth';
-import firestore, { collection, doc } from '@react-native-firebase/firestore';
+import {
+  collection,
+  doc,
+  serverTimestamp,
+} from '@react-native-firebase/firestore';
 import { User } from '../common/interfaces/User';
 
 export class UserService {
@@ -23,7 +27,7 @@ export class UserService {
         name: firebaseUser.displayName ?? '',
         displayName: firebaseUser.displayName ?? '',
         email: firebaseUser.email ?? '',
-        createdAt: firestore.FieldValue.serverTimestamp() as any,
+        createdAt: serverTimestamp() as any,
       };
       await userRef.set(newUser);
       return newUser;
@@ -41,14 +45,11 @@ export class UserService {
 
   static updateUserProfile = async (uid: string, data: Partial<User>) => {
     try {
-      await getApp()
-        .firestore()
-        .collection('users')
-        .doc(uid)
-        .update({
-          ...data,
-          updatedAt: firestore.FieldValue.serverTimestamp(),
-        });
+      const db = getApp().firestore();
+      await doc(collection(db, 'users'), uid).update({
+        ...data,
+        updatedAt: serverTimestamp(),
+      });
     } catch (error) {
       console.error('Failed to update profile:', error);
       throw error;
