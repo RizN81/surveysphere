@@ -1,8 +1,4 @@
-import {
-  collection,
-  doc,
-  serverTimestamp,
-} from '@react-native-firebase/firestore';
+import { collection, doc } from '@react-native-firebase/firestore';
 import React, { useEffect, useState } from 'react';
 import {
   SafeAreaView,
@@ -20,8 +16,10 @@ import { getApp } from '@react-native-firebase/app';
 import { responsiveScreenWidth } from 'react-native-responsive-dimensions';
 import CustomHeader from '../components/Header/CustomHeader';
 import ToastService from '../components/Toast/ToastService';
+import { UserService } from '../services/User.service';
 import PatternBackground from '../styles/PatternBackground';
 import { ProfilePatterStyle } from '../styles/PatternsStyles';
+import { UserProfile } from '../utility/UserProfile';
 
 export const ProfileScreen = () => {
   const db = getApp().firestore();
@@ -82,13 +80,9 @@ export const ProfileScreen = () => {
   const handleSave = async () => {
     if (!uid) return;
     try {
-      await doc(collection(db, 'users'), uid).update({
-        ...profile,
-        updatedAt: serverTimestamp(),
-      });
-
+      await UserService.updateUserProfile(profile);
+      await UserProfile.saveUser(profile);
       ToastService.success('Success', 'Profile Updated');
-      // UserProfile.saveUser(profile);
     } catch (err) {
       console.error('Update failed:', err);
       ToastService.error('Opps', 'Update failed');

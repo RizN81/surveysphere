@@ -43,10 +43,10 @@ export class UserService {
     }
   }
 
-  static updateUserProfile = async (uid: string, data: Partial<User>) => {
+  static updateUserProfile = async (data: Partial<User>) => {
     try {
       const db = getApp().firestore();
-      await doc(collection(db, 'users'), uid).update({
+      await doc(collection(db, 'users'), data.uid).update({
         ...data,
         updatedAt: serverTimestamp(),
       });

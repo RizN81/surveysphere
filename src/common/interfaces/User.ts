@@ -1,7 +1,7 @@
 import { TextStyle, ViewStyle } from 'react-native';
 
 export interface User {
-  uid: string;
+  uid: string | any;
   email: string | null;
   displayName: string | null;
   name?: string;
