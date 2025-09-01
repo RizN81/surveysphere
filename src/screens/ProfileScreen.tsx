@@ -1,7 +1,8 @@
-import auth from '@react-native-firebase/auth';
-import firestore from '@react-native-firebase/firestore';
-import Icon from 'react-native-vector-icons/MaterialIcons';
-
+import {
+  collection,
+  doc,
+  serverTimestamp,
+} from '@react-native-firebase/firestore';
 import React, { useEffect, useState } from 'react';
 import {
   SafeAreaView,
@@ -13,7 +14,9 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import Icon from 'react-native-vector-icons/MaterialIcons';
 
+import { getApp } from '@react-native-firebase/app';
 import { responsiveScreenWidth } from 'react-native-responsive-dimensions';
 import CustomHeader from '../components/Header/CustomHeader';
 import ToastService from '../components/Toast/ToastService';
@@ -21,7 +24,8 @@ import PatternBackground from '../styles/PatternBackground';
 import { ProfilePatterStyle } from '../styles/PatternsStyles';
 
 export const ProfileScreen = () => {
-  const uid = auth().currentUser?.uid;
+  const db = getApp().firestore();
+  const uid = getApp().auth().currentUser?.uid;
   const [loading, setLoading] = useState(true);
   const [profile, setProfile] = useState({
     uid: uid,
@@ -39,11 +43,27 @@ export const ProfileScreen = () => {
 
   useEffect(() => {
     const fetchProfile = async () => {
-      if (!uid) return;
+      // Get the actual Firebase user directly
+      const firebaseUser = getApp().auth().currentUser;
+      const uid = firebaseUser?.uid;
+
+      console.log('Firebase User:', firebaseUser);
+      console.log('Custom User from context:', getApp().auth().currentUser);
+      console.log('UID:', uid);
+      console.log('Is Firebase authenticated?', !!firebaseUser);
+
+      if (!uid || !firebaseUser) {
+        console.log('No Firebase user found');
+        setLoading(false);
+        return;
+      }
+
       try {
-        const doc = await firestore().collection('users').doc(uid).get();
-        if (doc.exists()) {
-          setProfile(prev => ({ ...prev, ...doc.data() }));
+        const docRef = await doc(collection(db, 'users'), uid).get();
+        if (docRef.exists()) {
+          setProfile(prev => ({ ...prev, ...docRef.data() }));
+        } else {
+          console.log('Document does not exist');
         }
       } catch (err) {
         console.error('Error fetching profile:', err);
@@ -51,8 +71,9 @@ export const ProfileScreen = () => {
         setLoading(false);
       }
     };
+
     fetchProfile();
-  }, [uid]);
+  }, [getApp().auth().currentUser]); // Keep dependency on context user for re-runs
 
   const handleChange = (key: keyof typeof profile, value: string | boolean) => {
     setProfile(prev => ({ ...prev, [key]: value }));
@@ -61,13 +82,11 @@ export const ProfileScreen = () => {
   const handleSave = async () => {
     if (!uid) return;
     try {
-      await firestore()
-        .collection('users')
-        .doc(uid)
-        .update({
-          ...profile,
-          updatedAt: firestore.FieldValue.serverTimestamp(),
-        });
+      await doc(collection(db, 'users'), uid).update({
+        ...profile,
+        updatedAt: serverTimestamp(),
+      });
+
       ToastService.success('Success', 'Profile Updated');
       // UserProfile.saveUser(profile);
     } catch (err) {

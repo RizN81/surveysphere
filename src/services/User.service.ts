@@ -1,12 +1,20 @@
+import { getApp } from '@react-native-firebase/app';
 import { FirebaseAuthTypes } from '@react-native-firebase/auth';
-import firestore from '@react-native-firebase/firestore';
+import firestore, { collection, doc } from '@react-native-firebase/firestore';
 import { User } from '../common/interfaces/User';
 
 export class UserService {
   static async getOrCreateUser(
     firebaseUser: FirebaseAuthTypes.User,
   ): Promise<User> {
-    const userRef = firestore().collection('users').doc(firebaseUser.uid);
+    console.log(
+      'UserService FirebaseUser ',
+      firebaseUser.uid,
+      ' Display Name ',
+      firebaseUser.displayName,
+    );
+    const db = getApp().firestore();
+    const userRef = doc(collection(db, 'users'), firebaseUser.uid);
     const userDoc = await userRef.get();
     if (!userDoc.exists()) {
       // Create new user record
@@ -33,7 +41,8 @@ export class UserService {
 
   static updateUserProfile = async (uid: string, data: Partial<User>) => {
     try {
-      await firestore()
+      await getApp()
+        .firestore()
         .collection('users')
         .doc(uid)
         .update({

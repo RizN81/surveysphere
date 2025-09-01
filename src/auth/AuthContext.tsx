@@ -1,3 +1,4 @@
+import { getApp } from '@react-native-firebase/app';
 import auth, { FirebaseAuthTypes } from '@react-native-firebase/auth';
 import React, {
   createContext,
@@ -33,6 +34,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const getUserData = useCallback(
     async (firebaseUser: FirebaseAuthTypes.User) => {
       try {
+        console.log('getUserData => firebaseUser ', firebaseUser.uid);
         const currentUser = await UserService.getOrCreateUser(firebaseUser);
         setUser(currentUser);
         await UserProfile.saveUser(currentUser);
@@ -56,14 +58,14 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     const currentUser = auth().currentUser;
     if (currentUser) {
       console.log('🔄 Refreshing user...');
-      await getUserData(currentUser);
+      const userData = await getUserData(currentUser);
+      setUser(userData ?? null);
     }
   };
   const signOut = async () => {
     try {
       const currentUser = auth().currentUser;
-      if (!currentUser) {
-      } else {
+      if (currentUser) {
         await auth().signOut();
       }
 
@@ -77,22 +79,29 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   };
 
   useEffect(() => {
-    const unsubscribe = auth().onAuthStateChanged(async firebaseUser => {
-      try {
-        if (firebaseUser) {
-          await getUserData(firebaseUser);
-        } else {
-          const storedUser = await UserProfile.getUser();
-          if (storedUser) {
-            setUser(storedUser);
+    console.log('AuthContext');
+
+    const unsubscribe = getApp()
+      .auth()
+      .onAuthStateChanged(async firebaseUser => {
+        try {
+          console.log('84 firebaseUser ', firebaseUser?.uid);
+          if (firebaseUser) {
+            const userData = await getUserData(firebaseUser);
+            setUser(userData ?? null);
           } else {
-            setUser(null);
+            const storedUser = await UserProfile.getUser();
+            console.log('90 storedUser ', storedUser);
+            if (storedUser) {
+              setUser(storedUser);
+            } else {
+              setUser(null);
+            }
           }
+        } finally {
+          setLoading(false);
         }
-      } finally {
-        setLoading(false);
-      }
-    });
+      });
 
     return unsubscribe;
   }, [getUserData]);
