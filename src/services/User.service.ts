@@ -5,6 +5,7 @@ import {
   doc,
   serverTimestamp,
 } from '@react-native-firebase/firestore';
+
 import { User } from '../common/interfaces/User';
 
 export class UserService {

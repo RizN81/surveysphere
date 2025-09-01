@@ -5,6 +5,8 @@
  *
  * @format
  */
+// eslint-disable-next-line no-var
+globalThis.RNFB_SILENCE_MODULAR_DEPRECATION_WARNINGS = false;
 
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';

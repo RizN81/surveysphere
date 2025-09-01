@@ -1,4 +1,4 @@
-import { collection, doc } from '@react-native-firebase/firestore';
+import firestore, { collection, doc } from '@react-native-firebase/firestore';
 import React, { useEffect, useState } from 'react';
 import {
   SafeAreaView,
@@ -19,11 +19,13 @@ import ToastService from '../components/Toast/ToastService';
 import { UserService } from '../services/User.service';
 import PatternBackground from '../styles/PatternBackground';
 import { ProfilePatterStyle } from '../styles/PatternsStyles';
+import { HomeProps } from '../types/Props';
 import { UserProfile } from '../utility/UserProfile';
 
-export const ProfileScreen = () => {
-  const db = getApp().firestore();
+export const ProfileScreen = ({ navigation }: HomeProps) => {
+  const db = firestore();
   const uid = getApp().auth().currentUser?.uid;
+  console.log('Firestore app name:', firestore().app.name);
   const [loading, setLoading] = useState(true);
   const [profile, setProfile] = useState({
     uid: uid,
@@ -83,6 +85,7 @@ export const ProfileScreen = () => {
       await UserService.updateUserProfile(profile);
       await UserProfile.saveUser(profile);
       ToastService.success('Success', 'Profile Updated');
+      navigation.navigate('Home');
     } catch (err) {
       console.error('Update failed:', err);
       ToastService.error('Opps', 'Update failed');
