@@ -46,12 +46,6 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
       // Get the actual Firebase user directly
       const firebaseUser = getApp().auth().currentUser;
       const uid = firebaseUser?.uid;
-
-      console.log('Firebase User:', firebaseUser);
-      console.log('Custom User from context:', getApp().auth().currentUser);
-      console.log('UID:', uid);
-      console.log('Is Firebase authenticated?', !!firebaseUser);
-
       if (!uid || !firebaseUser) {
         console.log('No Firebase user found');
         setLoading(false);

@@ -20,6 +20,7 @@ import {
   ProfileIcon,
   SettingsIcon,
   SignOutIcon,
+  SurveyIcon,
   TermsAndCondtionIcon,
 } from './DrawerIcons';
 
@@ -84,14 +85,14 @@ export const DrawerContent = (props: DrawerContentComponentProps) => {
               labelStyle={{ color: colors.drawerItemActiveLabel }}
               onPress={() => props.navigation.navigate('Profile')}
             />
-            {/* <DrawerItem
+            <DrawerItem
               icon={({ size }) => (
                 <SurveyIcon color={colors.drawerItemActiveIcon} size={size} />
               )}
               label="Surveys"
               labelStyle={{ color: colors.drawerItemActiveLabel }}
               onPress={() => props.navigation.navigate('Surveys')}
-            /> */}
+            />
             <DrawerItem
               icon={({ size }) => (
                 <SettingsIcon color={colors.drawerItemActiveIcon} size={size} />

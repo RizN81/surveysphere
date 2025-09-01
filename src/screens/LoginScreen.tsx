@@ -49,7 +49,7 @@ export default function LoginScreen({ navigation }: LoginProps) {
     await LoginUtils.handleLogin(
       email,
       password,
-      () =>navigation.replace('Main', { screen: 'Home' }),
+      () => navigation.navigate('Main', { screen: 'Home' }),
       () => setLoading(false),
     );
   };
