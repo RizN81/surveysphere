@@ -1,4 +1,4 @@
-import firestore, { collection, doc } from '@react-native-firebase/firestore';
+import auth from '@react-native-firebase/auth';
 import React, { useEffect, useState } from 'react';
 import {
   SafeAreaView,
@@ -12,8 +12,8 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
-import { getApp } from '@react-native-firebase/app';
 import { responsiveScreenWidth } from 'react-native-responsive-dimensions';
+import { User } from '../common/interfaces/User';
 import CustomHeader from '../components/Header/CustomHeader';
 import ToastService from '../components/Toast/ToastService';
 import { UserService } from '../services/User.service';
@@ -23,11 +23,9 @@ import { HomeProps } from '../types/Props';
 import { UserProfile } from '../utility/UserProfile';
 
 export const ProfileScreen = ({ navigation }: HomeProps) => {
-  const db = firestore();
-  const uid = getApp().auth().currentUser?.uid;
-  console.log('Firestore app name:', firestore().app.name);
+  const uid = auth().currentUser?.uid;
   const [loading, setLoading] = useState(true);
-  const [profile, setProfile] = useState({
+  const [profile, setProfile] = useState<User>({
     uid: uid,
     name: '',
     displayName: '',
@@ -44,7 +42,7 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
   useEffect(() => {
     const fetchProfile = async () => {
       // Get the actual Firebase user directly
-      const firebaseUser = getApp().auth().currentUser;
+      const firebaseUser = auth().currentUser;
       const uid = firebaseUser?.uid;
       if (!uid || !firebaseUser) {
         console.log('No Firebase user found');
@@ -53,9 +51,10 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
       }
 
       try {
-        const docRef = await doc(collection(db, 'users'), uid).get();
-        if (docRef.exists()) {
-          setProfile(prev => ({ ...prev, ...docRef.data() }));
+        const user = await UserService.getOrCreateUser(firebaseUser);
+        console.log('Saved Profile ', user);
+        if (user) {
+          setProfile(prev => ({ ...prev, user }));
         } else {
           console.log('Document does not exist');
         }
@@ -67,7 +66,7 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
     };
 
     fetchProfile();
-  }, [getApp().auth().currentUser]); // Keep dependency on context user for re-runs
+  }, [uid]); // Keep dependency on context user for re-runs
 
   const handleChange = (key: keyof typeof profile, value: string | boolean) => {
     setProfile(prev => ({ ...prev, [key]: value }));

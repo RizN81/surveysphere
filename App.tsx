@@ -5,8 +5,7 @@
  *
  * @format
  */
-// eslint-disable-next-line no-var
-globalThis.RNFB_SILENCE_MODULAR_DEPRECATION_WARNINGS = false;
+globalThis.RNFB_SILENCE_MODULAR_DEPRECATION_WARNINGS = true;
 
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -34,7 +33,6 @@ export const ThemeContext = createContext({
 
 const AppNavigator: React.FC = () => {
   const { user, loading } = useAuth();
-  console.log('App Navigator ', loading, user);
   if (loading) {
     return <SplashScreen />;
   }

@@ -34,7 +34,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const getUserData = useCallback(
     async (firebaseUser: FirebaseAuthTypes.User) => {
       try {
-        console.log('getUserData => firebaseUser ', firebaseUser.uid);
         const currentUser = await UserService.getOrCreateUser(firebaseUser);
         setUser(currentUser);
         await UserProfile.saveUser(currentUser);
@@ -57,7 +56,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const refreshUser = async () => {
     const currentUser = auth().currentUser;
     if (currentUser) {
-      console.log('🔄 Refreshing user...');
       const userData = await getUserData(currentUser);
       setUser(userData ?? null);
     }
@@ -79,19 +77,15 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   };
 
   useEffect(() => {
-    console.log('AuthContext');
-
     const unsubscribe = getApp()
       .auth()
       .onAuthStateChanged(async firebaseUser => {
         try {
-          console.log('84 firebaseUser ', firebaseUser?.uid);
           if (firebaseUser) {
             const userData = await getUserData(firebaseUser);
             setUser(userData ?? null);
           } else {
             const storedUser = await UserProfile.getUser();
-            console.log('90 storedUser ', storedUser);
             if (storedUser) {
               setUser(storedUser);
             } else {
