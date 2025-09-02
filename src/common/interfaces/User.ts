@@ -12,7 +12,7 @@ export interface User {
   state?: string;
   city?: string;
   pincode?: string;
-  phone?: string;
+  phoneNumber?: string;
   isProfileVisible?: boolean;
 }
 

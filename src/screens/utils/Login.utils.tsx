@@ -1,7 +1,7 @@
 import auth from '@react-native-firebase/auth';
 import { GoogleAuthService } from '../../auth/GoogleAuthService';
-import { User } from '../../common/interfaces/User';
 import ToastService from '../../components/Toast/ToastService';
+import { UserService } from '../../services/User.service';
 import { AppSettings } from '../../utility/AppSettings';
 import { UserProfile } from '../../utility/UserProfile';
 
@@ -53,11 +53,17 @@ import { UserProfile } from '../../utility/UserProfile';
         email.trim().toLocaleLowerCase(),
         password,
       );
-      const user = (await auth().currentUser) as User;
-      console.log('User Login ', user);
-      if (user) await UserProfile.saveUser(user);
-      ToastService.success('Success', 'Logged in successfully!');
-      onSuccess();
+      const user = await auth().currentUser;
+      if (user) {
+        console.log('User Login Done Calling Create or Get user');
+        const firebaseUser = await UserService.getOrCreateUser(user);
+        console.log('User Login ', firebaseUser);
+        if (user) await UserProfile.saveUser(firebaseUser);
+        ToastService.success('Success', 'Logged in successfully!');
+        onSuccess();
+      } else {
+        onFinally();
+      }
     } catch (error: any) {
       let errorMessage = 'Login failed. Please try again.';
 
@@ -86,7 +92,8 @@ import { UserProfile } from '../../utility/UserProfile';
   static handleGoogleLogin = async () => {
     try {
       const user = await GoogleAuthService.signInWithGoogle();
-      await UserProfile.saveUser(user);
+      console.log('Google Login User ', user);
+      await UserService.getOrCreateUser(user);
       ToastService.success('Success', 'Logged in with Google!');
       return true;
     } catch (error: any) {

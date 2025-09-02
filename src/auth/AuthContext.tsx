@@ -1,4 +1,3 @@
-import { getApp } from '@react-native-firebase/app';
 import auth, { FirebaseAuthTypes } from '@react-native-firebase/auth';
 import React, {
   createContext,
@@ -35,70 +34,57 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     async (firebaseUser: FirebaseAuthTypes.User) => {
       try {
         const currentUser = await UserService.getOrCreateUser(firebaseUser);
-        setUser(currentUser);
-        await UserProfile.saveUser(currentUser);
         return currentUser;
       } catch (error) {
         console.error('Error getting or creating user:', error);
-        const fallbackUser: User = {
+        return {
           uid: firebaseUser.uid,
           email: firebaseUser.email,
           name: firebaseUser.displayName ?? '',
           displayName: firebaseUser.displayName ?? '',
         };
-        await UserProfile.saveUser(fallbackUser);
-        return fallbackUser;
       }
     },
     [],
   );
 
+  useEffect(() => {
+    // ✅ Always use onAuthStateChanged, not currentUser
+    const unsubscribe = auth().onAuthStateChanged(async firebaseUser => {
+      console.log('🔥 Firebase user changed:', firebaseUser?.uid);
+
+      if (firebaseUser) {
+        const profile = await getUserData(firebaseUser);
+        setUser(profile ?? null);
+      } else {
+        setUser(null);
+      }
+
+      setLoading(false);
+    });
+
+    return unsubscribe; // cleanup listener
+  }, [getUserData]);
+
   const refreshUser = async () => {
     const currentUser = auth().currentUser;
     if (currentUser) {
-      const userData = await getUserData(currentUser);
-      setUser(userData ?? null);
+      const profile = await getUserData(currentUser);
+      setUser(profile ?? null);
     }
   };
+
   const signOut = async () => {
     try {
-      const currentUser = auth().currentUser;
-      if (currentUser) {
-        await auth().signOut();
-      }
-
-      // Clear local session data
+      await auth().signOut();
       await UserProfile.clearUser();
       await AppSettings.clearSettings();
       setUser(null);
     } catch (error) {
       console.error('Error signing out:', error);
+      throw error;
     }
   };
-
-  useEffect(() => {
-    const unsubscribe = getApp()
-      .auth()
-      .onAuthStateChanged(async firebaseUser => {
-        try {
-          if (firebaseUser) {
-            const userData = await getUserData(firebaseUser);
-            setUser(userData ?? null);
-          } else {
-            const storedUser = await UserProfile.getUser();
-            if (storedUser) {
-              setUser(storedUser);
-            } else {
-              setUser(null);
-            }
-          }
-        } finally {
-          setLoading(false);
-        }
-      });
-
-    return unsubscribe;
-  }, [getUserData]);
 
   const value: AuthContextType = {
     user,

@@ -3,3 +3,10 @@ export const GenericConstants = {
   SurveyMonkey: 'https://surveymonkey.com',
   GoogleForm: 'https://forms.google.com',
 };
+
+export const DBConstants = {
+  UserCollection: 'users',
+  SurveyCollection: 'surveys',
+  QuestionCollection: 'questions',
+  CategoryCollection: 'surveyCategories',
+};

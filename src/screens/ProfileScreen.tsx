@@ -35,38 +35,57 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
     state: '',
     city: '',
     pincode: '',
-    phone: '',
+    phoneNumber: '',
     isProfileVisible: true,
   });
 
   useEffect(() => {
-    const fetchProfile = async () => {
-      // Get the actual Firebase user directly
-      const firebaseUser = auth().currentUser;
-      const uid = firebaseUser?.uid;
-      if (!uid || !firebaseUser) {
-        console.log('No Firebase user found');
-        setLoading(false);
-        return;
-      }
+    const unsubscribe = auth().onAuthStateChanged(async firebaseUser => {
+      if (firebaseUser) {
+        // User is signed in, fetch profile
+        const uid = firebaseUser.uid;
+        console.log('User is signed in:', uid);
 
-      try {
         const user = await UserService.getOrCreateUser(firebaseUser);
-        console.log('Saved Profile ', user);
-        if (user) {
-          setProfile(prev => ({ ...prev, user }));
-        } else {
-          console.log('Document does not exist');
-        }
-      } catch (err) {
-        console.error('Error fetching profile:', err);
-      } finally {
-        setLoading(false);
+        setProfile(user);
+      } else {
+        console.log('No user found, setting null');
       }
-    };
 
-    fetchProfile();
-  }, [uid]); // Keep dependency on context user for re-runs
+      setLoading(false);
+      console.groupEnd();
+    });
+
+    return () => unsubscribe();
+
+    // const fetchProfile = async () => {
+    //   // Get the actual Firebase user directly
+    //   const firebaseUser = auth().currentUser;
+    //   console.log('Firebase User ', firebaseUser);
+    //   const uid = firebaseUser?.uid;
+    //   if (!uid || !firebaseUser) {
+    //     console.log('No Firebase user found');
+    //     setLoading(false);
+    //     return;
+    //   }
+
+    //   try {
+    //     const user = await UserService.getOrCreateUser(firebaseUser);
+    //     if (user) {
+    //       setProfile(prev => ({ ...prev, user }));
+    //       console.log('Saved User ', user, profile);
+    //     } else {
+    //       console.log('Document does not exist');
+    //     }
+    //   } catch (err) {
+    //     console.error('Error fetching profile:', err);
+    //   } finally {
+    //     setLoading(false);
+    //   }
+    // };
+
+    // fetchProfile();
+  }, []);
 
   const handleChange = (key: keyof typeof profile, value: string | boolean) => {
     setProfile(prev => ({ ...prev, [key]: value }));
@@ -89,7 +108,7 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
   const fieldIconMap: Record<string, string> = {
     name: 'person',
     email: 'email',
-    phone: 'phone',
+    phoneNumber: 'phone',
     address: 'home',
     city: 'location-city',
     state: 'map',
@@ -130,7 +149,7 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
                     style={styles.input}
                     value={String(profile[key as keyof typeof profile] || '')}
                     onChangeText={val =>
-                      handleChange(key as keyof typeof profile, val)
+                      handleChange(key as keyof typeof profile, val.trim())
                     }
                     placeholder={key}
                     editable={key !== 'email'}
