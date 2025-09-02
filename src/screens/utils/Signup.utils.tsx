@@ -1,7 +1,7 @@
 import auth from '@react-native-firebase/auth';
-import firestore from '@react-native-firebase/firestore';
-import { SignupData, User } from '../../common/interfaces/User';
+import { SignupData } from '../../common/interfaces/User';
 import ToastService from '../../components/Toast/ToastService';
+import { UserService } from '../../services/User.service';
 import { UserProfile } from '../../utility/UserProfile';
 /**
  * Utility class for handling user signup operations.
@@ -35,16 +35,14 @@ export class SignupUtils {
       await userCredential.user.updateProfile({
         displayName: name.trim(),
       });
-
-      await firestore().collection('users').doc(userCredential.user.uid).set({
-        name: name.trim(),
-        email: email.trim(),
-        createdAt: firestore.FieldValue.serverTimestamp(),
-      });
+      //Create or get User
+      const currentUser = await UserService.getOrCreateUser(
+        userCredential.user,
+      );
 
       ToastService.success('Success', 'Account created successfully!');
-      const user = (await auth().currentUser) as User;
-      if (user) await UserProfile.saveUser(user);
+      // const user = (await auth().currentUser) as User;
+      if (currentUser) await UserProfile.saveUser(currentUser);
       onSuccess();
     } catch (error: any) {
       let errorMessage = 'An error occurred during signup';
