@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   FlatList,
   Image,
+  Pressable,
   RefreshControl,
   StyleSheet,
   Text,
@@ -46,7 +47,15 @@ export const SurveyScreen = () => {
     item: SurveyCategory;
     index: number;
   }) => (
-    <View style={styles.card}>
+    <Pressable
+      android_ripple={{ color: '#ccc', borderless: false }}
+      style={({ pressed }) => [
+        styles.card,
+        pressed && { opacity: 0.9 }, // for iOS (since ripple is Android-only)
+      ]}
+      onPress={() => console.log('Pressed:', item.title)}
+    >
+      {/* <View style={styles.card}> */}
       {/* Random image for each card */}
       <View style={styles.topRow}>
         <Image
@@ -70,7 +79,8 @@ export const SurveyScreen = () => {
           Created: {item.createdAt?.toDate().toLocaleDateString()}
         </Text>
       </View>
-    </View>
+      {/* </View> */}
+    </Pressable>
   );
 
   return (
