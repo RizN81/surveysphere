@@ -48,12 +48,12 @@ export const SurveyScreen = () => {
     index: number;
   }) => (
     <Pressable
-      android_ripple={{ color: '#ccc', borderless: false }}
+      android_ripple={{ color: '#ccc', borderless: true }}
       style={({ pressed }) => [
         styles.card,
         pressed && { opacity: 0.9 }, // for iOS (since ripple is Android-only)
       ]}
-      onPress={() => console.log('Pressed:', item.title)}
+      onPress={() => console.log('Pressed:', item)}
     >
       {/* <View style={styles.card}> */}
       {/* Random image for each card */}
@@ -171,6 +171,7 @@ const styles = StyleSheet.create({
 
     // Shadow for Android
     elevation: 3,
+    overflow: 'hidden',
   },
   topRow: {
     flexDirection: 'row',
