@@ -11,6 +11,7 @@ import { User } from '../common/interfaces/User';
 import { UserService } from '../services/User.service';
 import { AppSettings } from '../utility/AppSettings';
 import { UserProfile } from '../utility/UserProfile';
+import { GoogleAuthService } from './GoogleAuthService';
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
@@ -77,6 +78,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const signOut = async () => {
     try {
       await auth().signOut();
+      await GoogleAuthService.singOut();
       await UserProfile.clearUser();
       await AppSettings.clearSettings();
       setUser(null);

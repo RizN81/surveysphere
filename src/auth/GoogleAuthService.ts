@@ -39,4 +39,8 @@ export const GoogleAuthService = {
       throw error;
     }
   },
+  singOut: async () => {
+    await GoogleSignin.signOut();
+    // await GoogleSignin.getTokens();
+  },
 };
