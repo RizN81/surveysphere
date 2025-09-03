@@ -21,6 +21,7 @@ export const LightTheme: MD3Theme = {
     surface: '#f5f5f5',
     onSurface: '#000000',
     onBackground: '#000000',
+    onPrimary: '#000000',
   },
 };
 
@@ -35,6 +36,7 @@ export const DarkTheme: MD3Theme = {
     surface: '#1e1e1e',
     onSurface: '#ffffff',
     onBackground: '#ffffff',
+    onPrimary: '#ffffff',
   },
 };
 

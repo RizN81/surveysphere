@@ -8,6 +8,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import { useTheme } from 'react-native-paper';
 import { SurveyCategory } from '../common/interfaces/Categories';
 import CustomHeader from '../components/Header/CustomHeader';
 import PatternBackground from '../styles/PatternBackground';
@@ -18,7 +19,8 @@ export const SurveyScreen = () => {
   const [categories, setCategories] = useState<SurveyCategory[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-
+  const theme = useTheme();
+  console.log('Theme ', theme.colors.onPrimary);
   const onRefresh = async () => {
     setRefreshing(true);
 
@@ -50,8 +52,18 @@ export const SurveyScreen = () => {
     <Pressable
       android_ripple={{ color: '#ccc', borderless: true }}
       style={({ pressed }) => [
-        styles.card,
-        pressed && { opacity: 0.9 }, // for iOS (since ripple is Android-only)
+        {
+          backgroundColor: theme.colors.surface, // card background
+          borderRadius: 12,
+          margin: 8,
+          padding: 12,
+          shadowColor: theme.colors.onSurface,
+          shadowOpacity: 0.1,
+          shadowOffset: { width: 0, height: 2 },
+          shadowRadius: 4,
+          elevation: 3, // for Android shadow
+        },
+        pressed && { opacity: 0.9 }, // iOS pressed effect
       ]}
       onPress={() => console.log('Pressed:', item)}
     >
@@ -66,16 +78,47 @@ export const SurveyScreen = () => {
           resizeMode="cover"
         />
         <View style={styles.details}>
-          <Text style={styles.title}>{item.title}</Text>
-          <Text style={styles.subText}>{item.description}</Text>
+          <Text style={[styles.title, { color: theme.colors.onSurface }]}>
+            {item.title}
+          </Text>
+          <Text
+            style={[
+              styles.subText,
+              {
+                color: theme.colors.onSurfaceVariant || theme.colors.onSurface,
+              },
+            ]}
+          >
+            {item.description}
+          </Text>
         </View>
       </View>
-      <View style={styles.separator} />
+      <View
+        style={[
+          styles.separator,
+          {
+            backgroundColor:
+              theme.colors.outlineVariant || theme.colors.outline,
+          },
+        ]}
+      />
       <View style={styles.middleRow}>
-        <Text style={styles.status}>
+        <Text
+          style={[
+            styles.status,
+            {
+              color: item.isActive ? theme.colors.primary : theme.colors.error,
+            },
+          ]}
+        >
           Status: {item.isActive ? 'Active' : 'Inactive'}
         </Text>
-        <Text style={styles.date}>
+        <Text
+          style={[
+            styles.date,
+            { color: theme.colors.onSurfaceVariant || theme.colors.onSurface },
+          ]}
+        >
           Created: {item.createdAt?.toDate().toLocaleDateString()}
         </Text>
       </View>
@@ -88,7 +131,17 @@ export const SurveyScreen = () => {
       <CustomHeader
         title="Surveys"
         style={{ backgroundColor: SurveysPatterStyle.backgroundColor }}
-        onProfilePress={() => {}}
+        showFilter={true}
+        showSearch={true}
+        onFilterPress={() => {
+          console.log('Filter Pressed');
+        }}
+        onProfilePress={() => {
+          console.log('On Profile Pressed');
+        }}
+        onSearchPress={() => {
+          console.log('On Search Pressed');
+        }}
       />
       <PatternBackground
         backgroundColor={SurveysPatterStyle.backgroundColor}
