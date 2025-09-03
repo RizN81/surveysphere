@@ -49,20 +49,16 @@ import { UserProfile } from '../../utility/UserProfile';
     onFinally: () => void,
   ) => {
     try {
-      await auth().signInWithEmailAndPassword(
-        email.trim().toLocaleLowerCase(),
+      const credential = await auth().signInWithEmailAndPassword(
+        email.trim().toLowerCase(),
         password,
       );
-      const user = await auth().currentUser;
+      const user = credential.user; // ✅ safer than currentUser
       if (user) {
-        console.log('User Login Done Calling Create or Get user');
         const firebaseUser = await UserService.getOrCreateUser(user);
-        console.log('User Login ', firebaseUser);
-        if (user) await UserProfile.saveUser(firebaseUser);
+        await UserProfile.saveUser(firebaseUser); // cache for instant reload
         ToastService.success('Success', 'Logged in successfully!');
         onSuccess();
-      } else {
-        onFinally();
       }
     } catch (error: any) {
       let errorMessage = 'Login failed. Please try again.';
@@ -89,10 +85,10 @@ import { UserProfile } from '../../utility/UserProfile';
       onFinally();
     }
   };
+
   static handleGoogleLogin = async () => {
     try {
       const user = await GoogleAuthService.signInWithGoogle();
-      console.log('Google Login User ', user);
       await UserService.getOrCreateUser(user);
       ToastService.success('Success', 'Logged in with Google!');
       return true;

@@ -8,6 +8,7 @@ import { User } from '../common/interfaces/User';
 GoogleSignin.configure({
   webClientId:
     '727921090579-7qg4lh4ql020no3jdb8rp2sfo3dmp9um.apps.googleusercontent.com',
+  offlineAccess: true,
 });
 
 export const GoogleAuthService = {
@@ -37,6 +38,22 @@ export const GoogleAuthService = {
       } as User;
     } catch (error) {
       throw error;
+    }
+  },
+  restoreSession: async () => {
+    try {
+      const userInfo = await GoogleSignin.signInSilently();
+      if (userInfo?.data?.idToken) {
+        const googleCredential = auth.GoogleAuthProvider.credential(
+          userInfo.data.idToken,
+        );
+        await auth().signInWithCredential(googleCredential);
+        return userInfo;
+      }
+      return null;
+    } catch (err) {
+      console.log('Silent sign-in failed:', err);
+      return null;
     }
   },
   singOut: async () => {

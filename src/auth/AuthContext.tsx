@@ -50,21 +50,45 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   );
 
   useEffect(() => {
-    // ✅ Always use onAuthStateChanged, not currentUser
-    const unsubscribe = auth().onAuthStateChanged(async firebaseUser => {
-      console.log('🔥 Firebase user changed:', firebaseUser?.uid);
+    let unsubscribe: (() => void) | undefined;
 
-      if (firebaseUser) {
-        const profile = await getUserData(firebaseUser);
-        setUser(profile ?? null);
-      } else {
-        setUser(null);
+    const init = async () => {
+      try {
+        // 1️⃣ Load cached user immediately (avoid login flicker on restart)
+        const cachedUser = await UserProfile.getUser();
+        if (cachedUser) {
+          console.log('🔥 Cashed user:', cachedUser?.uid);
+          setUser(cachedUser);
+        }
+      } catch (err) {
+        console.warn('Failed to load cached user:', err);
       }
 
-      setLoading(false);
-    });
+      // 2️⃣ Listen for Firebase Auth state changes
+      unsubscribe = auth().onAuthStateChanged(async firebaseUser => {
+        console.log('🔥 Firebase user changed:', firebaseUser?.uid);
 
-    return unsubscribe; // cleanup listener
+        if (firebaseUser) {
+          const profile = await getUserData(firebaseUser);
+          setUser(profile ?? null);
+        } else {
+          const googleUser = await GoogleAuthService.restoreSession();
+          if (googleUser) {
+            console.log('✅ Restored Google session');
+            return;
+          }
+          setUser(null);
+        }
+
+        setLoading(false); // stop splash screen
+      });
+    };
+
+    init();
+
+    return () => {
+      if (unsubscribe) unsubscribe();
+    };
   }, [getUserData]);
 
   const refreshUser = async () => {

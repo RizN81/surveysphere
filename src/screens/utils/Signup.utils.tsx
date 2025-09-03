@@ -41,7 +41,6 @@ export class SignupUtils {
       );
 
       ToastService.success('Success', 'Account created successfully!');
-      // const user = (await auth().currentUser) as User;
       if (currentUser) await UserProfile.saveUser(currentUser);
       onSuccess();
     } catch (error: any) {
