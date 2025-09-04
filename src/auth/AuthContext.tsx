@@ -26,10 +26,10 @@ export const useAuth = () => {
 interface AuthProviderProps {
   children: React.ReactNode;
 }
-
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [initializing, setInitializing] = useState(true);
 
   const getUserData = useCallback(
     async (firebaseUser: FirebaseAuthTypes.User) => {
@@ -63,14 +63,15 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       } catch (err) {
         console.warn('Failed to load cached user:', err);
       }
-
       // 2️⃣ Listen for Firebase Auth state changes
       unsubscribe = auth().onAuthStateChanged(async firebaseUser => {
         console.log('🔥 Firebase user changed:', firebaseUser?.uid);
-
         if (firebaseUser) {
           const profile = await getUserData(firebaseUser);
           setUser(profile ?? null);
+          if (initializing) {
+            setInitializing(false);
+          }
         } else {
           const googleUser = await GoogleAuthService.restoreSession();
           if (googleUser) {
