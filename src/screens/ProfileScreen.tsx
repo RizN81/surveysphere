@@ -24,6 +24,7 @@ import { UserProfile } from '../utility/UserProfile';
 
 export const ProfileScreen = ({ navigation }: HomeProps) => {
   const uid = auth().currentUser?.uid;
+  console.log('Profile Screen UserID ', uid);
   const [loading, setLoading] = useState(true);
   const [profile, setProfile] = useState<User>({
     uid: uid,
@@ -40,12 +41,20 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
   });
 
   useEffect(() => {
+    const fetchProfile = async () => {
+      console.log('User is signed in:', uid);
+      const user = await UserProfile.getUser();
+      if (user) {
+        setProfile(user);
+      }
+      setLoading(false);
+    };
+    fetchProfile();
     const unsubscribe = auth().onAuthStateChanged(async firebaseUser => {
       if (firebaseUser) {
         // User is signed in, fetch profile
         const uid = firebaseUser.uid;
         console.log('User is signed in:', uid);
-
         const user = await UserService.getOrCreateUser(firebaseUser);
         setProfile(user);
       } else {
@@ -53,7 +62,6 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
       }
 
       setLoading(false);
-      console.groupEnd();
     });
 
     return () => unsubscribe();
