@@ -12,6 +12,8 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
+import { Picker } from '@react-native-picker/picker';
+import { ICity, ICountry, IState } from 'country-state-city';
 import { responsiveScreenWidth } from 'react-native-responsive-dimensions';
 import { User } from '../common/interfaces/User';
 import CustomHeader from '../components/Header/CustomHeader';
@@ -20,6 +22,7 @@ import { UserService } from '../services/User.service';
 import PatternBackground from '../styles/PatternBackground';
 import { ProfilePatterStyle } from '../styles/PatternsStyles';
 import { HomeProps } from '../types/Props';
+import CountryUtils from '../utility/CountryUtils';
 import { UserProfile } from '../utility/UserProfile';
 
 export const ProfileScreen = ({ navigation }: HomeProps) => {
@@ -39,7 +42,9 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
     phoneNumber: '',
     isProfileVisible: true,
   });
-
+  const [countries, setCountries] = useState<ICountry[]>([]);
+  const [states, setStates] = useState<IState[]>([]);
+  const [cities, setCities] = useState<ICity[]>([]);
   useEffect(() => {
     const fetchProfile = async () => {
       console.log('User is signed in:', uid);
@@ -63,40 +68,58 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
 
       setLoading(false);
     });
-
+    initPicker();
     return () => unsubscribe();
-
-    // const fetchProfile = async () => {
-    //   // Get the actual Firebase user directly
-    //   const firebaseUser = auth().currentUser;
-    //   console.log('Firebase User ', firebaseUser);
-    //   const uid = firebaseUser?.uid;
-    //   if (!uid || !firebaseUser) {
-    //     console.log('No Firebase user found');
-    //     setLoading(false);
-    //     return;
-    //   }
-
-    //   try {
-    //     const user = await UserService.getOrCreateUser(firebaseUser);
-    //     if (user) {
-    //       setProfile(prev => ({ ...prev, user }));
-    //       console.log('Saved User ', user, profile);
-    //     } else {
-    //       console.log('Document does not exist');
-    //     }
-    //   } catch (err) {
-    //     console.error('Error fetching profile:', err);
-    //   } finally {
-    //     setLoading(false);
-    //   }
-    // };
-
-    // fetchProfile();
   }, []);
+
+  const initPicker = () => {
+    setCountries(CountryUtils.getAllCountries());
+    if (profile.country) {
+      setStates(CountryUtils.getStatesByCountry(profile.country));
+    } else {
+      setStates([]);
+    }
+    // Reset dependent fields when country changes
+    handleChange('state', '' as any);
+    handleChange('city', '' as any);
+
+    if (profile.country && profile.state) {
+      setCities(CountryUtils.getCitiesOfState(profile.country, profile.state));
+    } else {
+      setCities([]);
+    }
+    // Reset city when state changes
+    handleChange('city', '' as any);
+  };
 
   const handleChange = (key: keyof typeof profile, value: string | boolean) => {
     setProfile(prev => ({ ...prev, [key]: value }));
+  };
+  const handlePickerChange = (key: string, isoCode: string) => {
+    switch (key) {
+      case 'country':
+        //loads all the states
+        profile.country = isoCode;
+        CountryUtils.loadStatesForCountry(isoCode);
+        const state = CountryUtils.getStatesByCountry(isoCode);
+        console.log('Selected Country ', isoCode, ' State list ', state);
+        setStates(state);
+        break;
+      case 'state':
+        //loads all the cities
+        profile.state = isoCode;
+        const cities = CountryUtils.getCitiesOfState(
+          profile.country ?? '',
+          isoCode,
+        );
+        setCities(cities);
+        console.log('Selected Satate ', isoCode, ' cities list ', cities);
+        break;
+      case 'city':
+        console.log('Selected City ', isoCode);
+        profile.city = isoCode;
+        break;
+    }
   };
 
   const handleSave = async () => {
@@ -112,6 +135,98 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
     }
   };
 
+  const renderField = (key: string, icon: string) => {
+    if (key === 'country') {
+      return (
+        <View style={styles.inputWrapper}>
+          <Icon name={icon} size={20} color="#444" style={styles.icon} />
+          <Picker
+            mode="dialog"
+            selectedValue={profile.country || ''}
+            onValueChange={(val: string) => handlePickerChange(key, val)}
+            style={styles.picker}
+          >
+            <Picker.Item label="Select country..." value="" />
+            {countries.map(c => (
+              <Picker.Item key={c.isoCode} label={c.name} value={c.isoCode} />
+            ))}
+          </Picker>
+        </View>
+      );
+    }
+
+    if (key === 'state') {
+      const disabled = !profile.country;
+      return (
+        <View style={styles.inputWrapper}>
+          <Icon name={icon} size={20} color="#444" style={styles.icon} />
+          <Picker
+            mode="dialog"
+            enabled={!disabled}
+            selectedValue={profile.state || ''}
+            onValueChange={(val: string) => handlePickerChange(key, val)}
+            style={[styles.picker, disabled && { color: '#999' }]}
+          >
+            <Picker.Item
+              label={disabled ? 'Select a country first' : 'Select state...'}
+              value=""
+            />
+            {states.map(s => (
+              <Picker.Item
+                key={`${s.countryCode}-${s.isoCode}`}
+                label={s.name}
+                value={s.isoCode}
+              />
+            ))}
+          </Picker>
+        </View>
+      );
+    }
+
+    if (key === 'city') {
+      const disabled = !profile.state || !profile.country;
+      return (
+        <View style={styles.inputWrapper}>
+          <Icon name={icon} size={20} color="#444" style={styles.icon} />
+          <Picker
+            enabled={!disabled}
+            selectedValue={profile.city || ''}
+            onValueChange={(val: string) => handlePickerChange(key, val)}
+            style={[styles.picker, disabled && { color: '#999' }]}
+          >
+            <Picker.Item
+              label={disabled ? 'Select a state first' : 'Select city...'}
+              value=""
+            />
+            {cities.map(ct => (
+              <Picker.Item
+                key={`${ct.countryCode}-${ct.stateCode}-${ct.name}`}
+                label={ct.name}
+                value={ct.name}
+              />
+            ))}
+          </Picker>
+        </View>
+      );
+    }
+
+    // Default TextInput for all other fields
+    return (
+      <View style={styles.inputWrapper}>
+        <Icon name={icon} size={20} color="#444" style={styles.icon} />
+        <TextInput
+          style={styles.input}
+          value={String(profile[key as keyof typeof profile] || '')}
+          onChangeText={val =>
+            handleChange(key as keyof typeof profile, val.trim() as any)
+          }
+          placeholder={key}
+          editable={key !== 'email'}
+          placeholderTextColor="#444"
+        />
+      </View>
+    );
+  };
   if (loading) return <Text style={{ margin: 20 }}>Loading...</Text>;
   const fieldIconMap: Record<string, string> = {
     name: 'person',
@@ -146,24 +261,7 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
                 <Text style={styles.label}>
                   {key.replace(/^\w/, c => c.toUpperCase())}
                 </Text>
-                <View style={styles.inputWrapper}>
-                  <Icon
-                    name={icon}
-                    size={20}
-                    color="#444"
-                    style={styles.icon}
-                  />
-                  <TextInput
-                    style={styles.input}
-                    value={String(profile[key as keyof typeof profile] || '')}
-                    onChangeText={val =>
-                      handleChange(key as keyof typeof profile, val.trim())
-                    }
-                    placeholder={key}
-                    editable={key !== 'email'}
-                    placeholderTextColor="#444"
-                  />
-                </View>
+                {renderField(key, icon)}
               </View>
             ))}
 
@@ -275,5 +373,10 @@ const styles = StyleSheet.create({
     marginTop: 40,
     textAlign: 'center',
     fontSize: 16,
+  },
+  picker: {
+    flex: 1,
+    color: '#444',
+    // if your input has padding/border, you can style the wrapper instead
   },
 });

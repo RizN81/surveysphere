@@ -25,6 +25,7 @@ import WelcomeScreen from './src/screens/WelcomeScreen';
 import { DarkTheme, LightTheme } from './src/styles/Themes';
 import { RootStackParamList } from './src/types/types';
 import { AppSettings } from './src/utility/AppSettings';
+import CountryUtils from './src/utility/CountryUtils';
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export const ThemeContext = createContext({
@@ -71,6 +72,8 @@ function App(): React.JSX.Element {
   const theme = isDarkTheme ? DarkTheme : LightTheme;
 
   useEffect(() => {
+    //load all countries and state on startup
+    CountryUtils.loadCountries();
     AppSettings.getThemeMode().then(saved => {
       if (saved === 'dark') setIsDarkTheme(true);
       if (saved === 'light') setIsDarkTheme(false);
