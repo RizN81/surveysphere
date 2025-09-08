@@ -4,6 +4,8 @@ import {
   SignInResponse,
 } from '@react-native-google-signin/google-signin';
 import { User } from '../common/interfaces/User';
+import { AppSettings } from '../utility/AppSettings';
+import { UserProfile } from '../utility/UserProfile';
 
 GoogleSignin.configure({
   webClientId:
@@ -14,6 +16,9 @@ GoogleSignin.configure({
 export const GoogleAuthService = {
   signInWithGoogle: async () => {
     try {
+      //Before starting a new Google sign-in, we need to clear storage & app settings.
+      UserProfile.clearUser();
+      AppSettings.clearSettings();
       await GoogleSignin.hasPlayServices({
         showPlayServicesUpdateDialog: true,
       });

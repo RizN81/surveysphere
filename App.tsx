@@ -7,7 +7,7 @@
  */
 globalThis.RNFB_SILENCE_MODULAR_DEPRECATION_WARNINGS = true;
 
-import auth from '@react-native-firebase/auth';
+import auth, { onAuthStateChanged } from '@react-native-firebase/auth';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import React, { createContext, useEffect, useState } from 'react';
@@ -75,9 +75,10 @@ function App(): React.JSX.Element {
       if (saved === 'dark') setIsDarkTheme(true);
       if (saved === 'light') setIsDarkTheme(false);
     });
-    const unsubscribe = auth().onAuthStateChanged(user => {
+
+    const unsubscribe = onAuthStateChanged(auth(), user => {
       console.log(
-        '🔥 [DEBUG] Firebase restored user:',
+        'App.tsx 🔥 [DEBUG] Firebase restored user:',
         user ? user.email : 'null',
       );
     });

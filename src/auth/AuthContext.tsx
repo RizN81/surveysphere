@@ -51,8 +51,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   useEffect(() => {
     let unsubscribe: (() => void) | undefined;
-
     const init = async () => {
+      console.log('AuthContext Init');
       try {
         // 1️⃣ Load cached user immediately (avoid login flicker on restart)
         const cachedUser = await UserProfile.getUser();
@@ -65,7 +65,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       }
       // 2️⃣ Listen for Firebase Auth state changes
       unsubscribe = auth().onAuthStateChanged(async firebaseUser => {
-        console.log('🔥 Firebase user changed:', firebaseUser?.uid);
+        console.log('AuthContext 🔥 Firebase user changed:', firebaseUser?.uid);
         if (firebaseUser) {
           const profile = await getUserData(firebaseUser);
           setUser(profile ?? null);
