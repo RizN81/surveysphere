@@ -61,3 +61,8 @@ export type Colors = {
   drawerActiveBackground: string;
   drawerInactiveBackground: string;
 };
+export type CountryDropdownItem = {
+  label: string;
+  value: string;
+  flag: string;
+};

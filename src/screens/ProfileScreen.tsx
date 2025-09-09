@@ -1,6 +1,7 @@
 import auth from '@react-native-firebase/auth';
 import React, { useEffect, useState } from 'react';
 import {
+  Image,
   KeyboardAvoidingView,
   Platform,
   SafeAreaView,
@@ -14,7 +15,7 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
-import { ICity, ICountry, IState } from 'country-state-city';
+import { ICity, IState } from 'country-state-city';
 import { Dropdown } from 'react-native-element-dropdown';
 import {
   responsiveFontSize as rf,
@@ -29,6 +30,7 @@ import { Style } from '../styles/commonStyles';
 import PatternBackground from '../styles/PatternBackground';
 import { ProfilePatterStyle } from '../styles/PatternsStyles';
 import { HomeProps } from '../types/Props';
+import { CountryDropdownItem } from '../types/types';
 import CountryUtils from '../utility/CountryUtils';
 import { UserProfile } from '../utility/UserProfile';
 
@@ -59,7 +61,7 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
     country: 'public',
     pincode: 'pin-drop',
   };
-  const [countries, setCountries] = useState<ICountry[]>([]);
+  const [countries, setCountries] = useState<CountryDropdownItem[]>([]);
   const [states, setStates] = useState<IState[]>([]);
   const [cities, setCities] = useState<ICity[]>([]);
 
@@ -97,7 +99,12 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
   }, []);
 
   const initPicker = () => {
-    setCountries(CountryUtils.getAllCountries());
+    const mapped = CountryUtils.getAllCountries().map(c => ({
+      label: c.name,
+      value: c.isoCode,
+      flag: `https://flagcdn.com/w20/${c.isoCode.toLowerCase()}.png`,
+    }));
+    setCountries(mapped);
     if (profile.country) {
       setStates(CountryUtils.getStatesByCountry(profile.country));
     } else {
@@ -136,7 +143,12 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
         break;
     }
   };
-
+  const renderItem = (item: any) => (
+    <View style={styles.item}>
+      <Image source={{ uri: item.flag }} style={styles.flag} />
+      <Text style={styles.itemText}>{item.label}</Text>
+    </View>
+  );
   const handleSave = async () => {
     if (!uid) return;
     try {
@@ -168,9 +180,21 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
             valueField="value"
             dropdownPosition="auto"
             data={countries.map(c => ({
-              label: c.name,
-              value: c.isoCode,
+              label: c.label,
+              value: c.value,
+              flag: `https://flagcdn.com/w20/${c.value.toLowerCase()}.png`,
             }))}
+            renderItem={renderItem}
+            renderLeftIcon={() =>
+              countryValue ? (
+                <Image
+                  source={{
+                    uri: countries.find(c => c.value === countryValue)?.flag,
+                  }}
+                  style={styles.flag}
+                />
+              ) : null
+            }
             onChange={item => {
               profile.country = item.value;
               setCountryValue(item);
@@ -382,7 +406,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
   },
   button: {
-    width: rw(50),
+    width: rw(40),
     flexDirection: 'row',
     backgroundColor: '#444',
     paddingVertical: 14,
@@ -436,6 +460,22 @@ const styles = StyleSheet.create({
     fontSize: 14,
     paddingVertical: 5,
     paddingHorizontal: 12,
+    color: '#333',
+  },
+  item: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 12,
+    paddingHorizontal: 12,
+  },
+  flag: {
+    width: 20,
+    height: 15,
+    marginRight: 8,
+    borderRadius: 2,
+  },
+  itemText: {
+    fontSize: 14,
     color: '#333',
   },
 });
