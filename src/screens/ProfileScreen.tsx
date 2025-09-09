@@ -1,6 +1,8 @@
 import auth from '@react-native-firebase/auth';
 import React, { useEffect, useState } from 'react';
 import {
+  KeyboardAvoidingView,
+  Platform,
   SafeAreaView,
   ScrollView,
   StyleSheet,
@@ -15,7 +17,6 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { ICity, ICountry, IState } from 'country-state-city';
 import { Dropdown } from 'react-native-element-dropdown';
 import {
-  responsiveScreenWidth,
   responsiveFontSize as rf,
   responsiveHeight as rh,
   responsiveWidth as rw,
@@ -158,7 +159,6 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
             search
             style={[styles.inputControl]}
             value={countryValue}
-            maxHeight={200}
             labelField="label"
             valueField="value"
             dropdownPosition="auto"
@@ -272,27 +272,34 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
           randomSizes={ProfilePatterStyle.randomSizes}
           style={styles.backgroundContainer}
         >
-          <ScrollView
-            contentContainerStyle={styles.scrollView}
-            nestedScrollEnabled={true}
+          <KeyboardAvoidingView
+            style={{ flex: 1 }}
+            behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+            keyboardVerticalOffset={Platform.OS === 'ios' ? 80 : 0} // adjust offset for header height
           >
-            {Object.entries(fieldIconMap).map(([key, icon]) => (
-              <View key={key} style={styles.inputContainer}>
-                <Text style={styles.label}>
-                  {key.replace(/^\w/, c => c.toUpperCase())}
-                </Text>
-                {renderField(key, icon)}
-              </View>
-            ))}
+            <ScrollView
+              contentContainerStyle={styles.scrollView}
+              nestedScrollEnabled={true}
+              keyboardShouldPersistTaps="handled"
+            >
+              {Object.entries(fieldIconMap).map(([key, icon]) => (
+                <View key={key} style={styles.inputContainer}>
+                  <Text style={styles.label}>
+                    {key.replace(/^\w/, c => c.toUpperCase())}
+                  </Text>
+                  {renderField(key, icon)}
+                </View>
+              ))}
 
-            <View style={styles.switchRow}>
-              <Text style={styles.label}>Show Profile Publicly</Text>
-              <Switch
-                value={profile.isProfileVisible}
-                onValueChange={val => handleChange('isProfileVisible', val)}
-              />
-            </View>
-          </ScrollView>
+              <View style={styles.switchRow}>
+                <Text style={styles.label}>Show Profile Publicly</Text>
+                <Switch
+                  value={profile.isProfileVisible}
+                  onValueChange={val => handleChange('isProfileVisible', val)}
+                />
+              </View>
+            </ScrollView>
+          </KeyboardAvoidingView>
           <View style={styles.buttonView}>
             <TouchableOpacity onPress={handleSave} style={styles.button}>
               <Icon
@@ -325,7 +332,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 14,
-    color: '#444',
+    color: '#000000',
     marginBottom: 6,
     marginLeft: 4,
   },
@@ -371,17 +378,17 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
   },
   button: {
-    width: responsiveScreenWidth(50),
+    width: rw(50),
     flexDirection: 'row',
     backgroundColor: '#444',
     paddingVertical: 14,
-    borderRadius: 12,
+    borderRadius: rw(2.5),
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 10,
-    shadowColor: '#444',
+    marginTop: rh(1.2),
+    shadowColor: '#E4E5E73D',
     shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.5,
+    shadowOpacity: 0.4,
     shadowRadius: 12,
     elevation: 4,
   },
@@ -397,11 +404,11 @@ const styles = StyleSheet.create({
     borderRadius: rw(2.5),
     // marginTop: rh(1.2),
     fontSize: rf(1.8),
-    // paddingHorizontal: rw(3.5),
+    paddingHorizontal: rw(3.5),
     paddingVertical: rh(1.5),
     fontFamily: Style.fonts.medium,
     color: Style.colors.inputText,
-    // backgroundColor: Style.colors.backgroundColor,
-    // boxShadow: '0px 1px 2px 0px #E4E5E73D',
+    backgroundColor: Style.colors.backgroundColor,
+    boxShadow: '0px 1px 2px 0px #E4E5E73D',
   },
 });
