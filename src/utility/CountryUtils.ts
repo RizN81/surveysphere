@@ -62,6 +62,7 @@ class CountryUtils {
    * Gets all loaded states for a specific country.
    */
   static getStatesByCountry(countryCode: string): IState[] {
+    this.loadStatesForCountry(countryCode ?? '');
     return this.statesByCountry[countryCode] || [];
   }
 
