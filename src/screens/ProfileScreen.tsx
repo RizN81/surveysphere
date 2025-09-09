@@ -157,7 +157,12 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
           <Icon name={icon} size={20} color="#444" style={styles.icon} />
           <Dropdown
             search
-            style={[styles.inputControl]}
+            style={styles.dropdown}
+            containerStyle={styles.dropdownContainer}
+            placeholderStyle={styles.placeholderStyle}
+            selectedTextStyle={styles.selectedTextStyle}
+            inputSearchStyle={styles.inputSearchStyle}
+            itemTextStyle={styles.itemTextStyle}
             value={countryValue}
             labelField="label"
             valueField="value"
@@ -184,7 +189,12 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
           <Icon name={icon} size={20} color="#444" style={styles.icon} />
           <Dropdown
             search
-            style={[styles.inputControl]}
+            style={styles.dropdown}
+            containerStyle={styles.dropdownContainer}
+            placeholderStyle={styles.placeholderStyle}
+            selectedTextStyle={styles.selectedTextStyle}
+            inputSearchStyle={styles.inputSearchStyle}
+            itemTextStyle={styles.itemTextStyle}
             value={stateValue}
             maxHeight={200}
             labelField="label"
@@ -215,7 +225,12 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
           <Dropdown
             value={cityValue}
             search
-            style={[styles.inputControl]}
+            style={styles.dropdown}
+            containerStyle={styles.dropdownContainer}
+            placeholderStyle={styles.placeholderStyle}
+            selectedTextStyle={styles.selectedTextStyle}
+            inputSearchStyle={styles.inputSearchStyle}
+            itemTextStyle={styles.itemTextStyle}
             maxHeight={200}
             labelField="label"
             valueField="value"
@@ -342,7 +357,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderColor: '#ddd',
     borderWidth: 1,
-    borderRadius: 18,
+    borderRadius: rw(2.5),
     paddingHorizontal: 8,
     minHeight: 45,
   },
@@ -354,18 +369,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#000',
   },
-  dropdown: {
-    flex: 1,
-    borderColor: '#ccc',
-    borderWidth: 0,
-    borderRadius: 8,
-    minHeight: 40,
-  },
-  dropdownContainer: {
-    borderColor: '#ccc',
-    borderWidth: 1,
-    borderRadius: 8,
-  },
+
   switchRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -397,18 +401,41 @@ const styles = StyleSheet.create({
     fontSize: 17,
     fontWeight: '600',
   },
-  inputControl: {
-    width: '90%',
-    // borderWidth: 1,
-    // borderColor: Style.colors.inputBorder,
+
+  dropdown: {
+    width: rw(75),
     borderRadius: rw(2.5),
-    // marginTop: rh(1.2),
     fontSize: rf(1.8),
-    paddingHorizontal: rw(3.5),
     paddingVertical: rh(1.5),
     fontFamily: Style.fonts.medium,
     color: Style.colors.inputText,
     backgroundColor: Style.colors.backgroundColor,
     boxShadow: '0px 1px 2px 0px #E4E5E73D',
+  },
+  dropdownContainer: {
+    borderRadius: rw(2.5),
+    backgroundColor: '#F6F4F1',
+    paddingVertical: 8,
+  },
+  placeholderStyle: {
+    fontSize: 14,
+    color: '#999',
+  },
+  selectedTextStyle: {
+    fontSize: 14,
+    color: '#333',
+  },
+  inputSearchStyle: {
+    borderRadius: rw(2.5),
+    borderColor: '#ddd',
+    backgroundColor: '#fff',
+    fontSize: 14,
+    color: '#333',
+  },
+  itemTextStyle: {
+    fontSize: 14,
+    paddingVertical: 5,
+    paddingHorizontal: 12,
+    color: '#333',
   },
 });
