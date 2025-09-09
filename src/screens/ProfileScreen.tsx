@@ -62,11 +62,6 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
   const [states, setStates] = useState<IState[]>([]);
   const [cities, setCities] = useState<ICity[]>([]);
 
-  // DropdownPicker states
-  const [openCountry, setOpenCountry] = useState(false);
-  const [openState, setOpenState] = useState(false);
-  const [openCity, setOpenCity] = useState(false);
-
   const [countryValue, setCountryValue] = useState<string | null>(null);
   const [stateValue, setStateValue] = useState<string | null>(null);
   const [cityValue, setCityValue] = useState<string | null>(null);
@@ -87,7 +82,6 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
     const unsubscribe = auth().onAuthStateChanged(async firebaseUser => {
       if (firebaseUser) {
         const uid = firebaseUser.uid;
-        console.log('User is signed in:', uid);
         const user = await UserService.getOrCreateUser(firebaseUser);
         setProfile(user);
         setCountryValue(user.country || null);
@@ -130,20 +124,14 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
         setStates(stateList);
         setStateValue(null);
         setCityValue(null);
-        console.log('Selected Country ', isoCode, ' State list ', stateList);
         break;
       case 'state':
-        console.log('Country Code ', profile.country, isoCode);
         const citiesList = CountryUtils.getCitiesOfState(
           profile.country ?? '',
           isoCode ?? '',
         );
         setCities(citiesList);
         setCityValue(null);
-        console.log('Selected State ', isoCode, ' cities list ', citiesList);
-        break;
-      case 'city':
-        console.log('Selected City ', isoCode);
         break;
     }
   };
