@@ -34,15 +34,15 @@ export const SurveyScreen = () => {
     }
     setRefreshing(false);
   };
+  const getCategories = async () => {
+    setLoading(true);
+    const categories = await SurveyUtils.fetchSurveyCategories();
+    if (categories) {
+      setCategories(categories);
+    }
+    setLoading(false);
+  };
   useEffect(() => {
-    const getCategories = async () => {
-      setLoading(true);
-      const categories = await SurveyUtils.fetchSurveyCategories();
-      if (categories) {
-        setCategories(categories);
-      }
-      setLoading(false);
-    };
     getCategories();
   }, []);
 
@@ -167,12 +167,36 @@ export const SurveyScreen = () => {
             />
             <TextInput
               style={styles.searchInput}
-              placeholder="Search..."
+              placeholder="Search categories..."
               placeholderTextColor="#888"
               value={searchText}
-              onChangeText={setSearchText}
+              onChangeText={async val => {
+                setSearchText(val);
+
+                if (val.length > 1) {
+                  // Call your search utility
+                  const results = await SurveyUtils.searchSurveyCategory(val);
+                  console.log(val);
+                  setCategories(results ?? []);
+                } else {
+                  getCategories();
+                }
+              }}
               autoFocus
             />
+            {searchText && (
+              <Icon
+                name="close"
+                size={30}
+                color="#444"
+                style={styles.searchIcon}
+                onPress={() => {
+                  console.log('clear');
+                  setSearchText('');
+                  getCategories();
+                }}
+              />
+            )}
           </View>
         )}
         {loading ? (
