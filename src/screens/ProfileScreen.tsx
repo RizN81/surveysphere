@@ -61,6 +61,16 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
     country: 'public',
     pincode: 'pin-drop',
   };
+  const fieldOrder: (keyof typeof fieldIconMap)[] = [
+    'name',
+    'email',
+    'phoneNumber',
+    'country',
+    'state',
+    'city',
+    'address',
+    'pincode',
+  ];
   const [countries, setCountries] = useState<CountryDropdownItem[]>([]);
   const [states, setStates] = useState<IState[]>([]);
   const [cities, setCities] = useState<ICity[]>([]);
@@ -321,12 +331,20 @@ export const ProfileScreen = ({ navigation }: HomeProps) => {
               nestedScrollEnabled={true}
               keyboardShouldPersistTaps="handled"
             >
-              {Object.entries(fieldIconMap).map(([key, icon]) => (
+              {/* {Object.entries(fieldIconMap).map(([key, icon]) => (
                 <View key={key} style={styles.inputContainer}>
                   <Text style={styles.label}>
                     {key.replace(/^\w/, c => c.toUpperCase())}
                   </Text>
                   {renderField(key, icon)}
+                </View>
+              ))} */}
+              {fieldOrder.map(key => (
+                <View key={key} style={styles.inputContainer}>
+                  <Text style={styles.label}>
+                    {key.replace(/^\w/, c => c.toUpperCase())}
+                  </Text>
+                  {renderField(key, fieldIconMap[key])}
                 </View>
               ))}
 
