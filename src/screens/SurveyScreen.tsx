@@ -6,9 +6,11 @@ import {
   RefreshControl,
   StyleSheet,
   Text,
+  TextInput,
   View,
 } from 'react-native';
 import { useTheme } from 'react-native-paper';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { SurveyCategory } from '../common/interfaces/Categories';
 import CustomHeader from '../components/Header/CustomHeader';
 import PatternBackground from '../styles/PatternBackground';
@@ -20,6 +22,8 @@ export const SurveyScreen = () => {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const theme = useTheme();
+  const [showSearch, setShowSearch] = useState(false);
+  const [searchText, setSearchText] = useState('');
   console.log('Theme ', theme.colors.onPrimary);
   const onRefresh = async () => {
     setRefreshing(true);
@@ -53,7 +57,7 @@ export const SurveyScreen = () => {
       android_ripple={{ color: '#ccc', borderless: true }}
       style={({ pressed }) => [
         {
-          backgroundColor: theme.colors.surface, // card background
+          backgroundColor: item.isActive ? theme.colors.surface : '#A6A6A6', // card background
           borderRadius: 12,
           margin: 8,
           padding: 12,
@@ -107,7 +111,7 @@ export const SurveyScreen = () => {
           style={[
             styles.status,
             {
-              color: item.isActive ? theme.colors.primary : theme.colors.error,
+              color: item.isActive ? '#50C878' : theme.colors.error,
             },
           ]}
         >
@@ -140,6 +144,7 @@ export const SurveyScreen = () => {
           console.log('On Profile Pressed');
         }}
         onSearchPress={() => {
+          setShowSearch(prev => !prev);
           console.log('On Search Pressed');
         }}
       />
@@ -152,6 +157,24 @@ export const SurveyScreen = () => {
         randomSizes={SurveysPatterStyle.randomSizes}
         style={styles.backgroundContainer}
       >
+        {showSearch && (
+          <View style={styles.searchContainer}>
+            <Icon
+              name="card-search-outline"
+              size={30}
+              color="#444"
+              style={styles.searchIcon}
+            />
+            <TextInput
+              style={styles.searchInput}
+              placeholder="Search..."
+              placeholderTextColor="#888"
+              value={searchText}
+              onChangeText={setSearchText}
+              autoFocus
+            />
+          </View>
+        )}
         {loading ? (
           <Text>Loading...</Text>
         ) : (
@@ -270,5 +293,25 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: 'bold',
     color: '#ff6600',
+  },
+  searchContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 8,
+    marginHorizontal: 16,
+    marginTop: 8,
+    paddingHorizontal: 10,
+    minHeight: 40,
+  },
+  searchIcon: {
+    marginRight: 8,
+  },
+  searchInput: {
+    flex: 1,
+    fontSize: 16,
+    color: '#000',
   },
 });
