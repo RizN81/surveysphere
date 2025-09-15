@@ -7,10 +7,12 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  TouchableOpacity,
   View,
 } from 'react-native';
 import { useTheme } from 'react-native-paper';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { SurveyCategory } from '../common/interfaces/Categories';
 import CustomHeader from '../components/Header/CustomHeader';
 import PatternBackground from '../styles/PatternBackground';
@@ -19,15 +21,22 @@ import { SurveyUtils } from './utils/Survey.utils';
 
 export const SurveyScreen = () => {
   const [categories, setCategories] = useState<SurveyCategory[]>([]);
+  const [searchResults, setSearchResults] = useState<SurveyCategory[]>([]);
+
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-  const theme = useTheme();
   const [showSearch, setShowSearch] = useState(false);
   const [searchText, setSearchText] = useState('');
-  console.log('Theme ', theme.colors.onPrimary);
+  const [showFilter, setShowFilter] = useState(false);
+  const [filters, setFilters] = useState({
+    activeOnly: false,
+    sortDirection: 'desc', // 'asc' | 'desc'
+    startDate: null as Date | null,
+    endDate: null as Date | null,
+  });
+  const theme = useTheme();
   const onRefresh = async () => {
     setRefreshing(true);
-
     const categories = await SurveyUtils.fetchSurveyCategories();
     if (categories) {
       setCategories(categories);
@@ -37,14 +46,50 @@ export const SurveyScreen = () => {
   const getCategories = async () => {
     setLoading(true);
     const categories = await SurveyUtils.fetchSurveyCategories();
+
     if (categories) {
       setCategories(categories);
     }
     setLoading(false);
   };
+
   useEffect(() => {
     getCategories();
   }, []);
+  // whenever filters or search changes, re-apply in-memory filtering
+  useEffect(() => {
+    let filtered = [...categories];
+
+    if (filters.activeOnly) {
+      filtered = filtered.filter(c => c.isActive === true);
+    }
+
+    if (filters.startDate) {
+      filtered = filtered.filter(
+        c => c.createdAt.toDate() >= filters.startDate!,
+      );
+    }
+    if (filters.endDate) {
+      filtered = filtered.filter(c => c.createdAt.toDate() <= filters.endDate!);
+    }
+
+    filtered.sort((a, b) => {
+      const aTime = a.createdAt?.toDate().getTime() || 0;
+      const bTime = b.createdAt?.toDate().getTime() || 0;
+      return filters.sortDirection === 'asc' ? aTime - bTime : bTime - aTime;
+    });
+
+    if (searchText) {
+      const q = searchText.toLowerCase();
+      filtered = filtered.filter(
+        c =>
+          c.title?.toLowerCase().includes(q) ||
+          c.description?.toLowerCase().includes(q),
+      );
+    }
+
+    setSearchResults(filtered);
+  }, [categories, filters, searchText]);
 
   const renderCategory = ({
     item,
@@ -138,14 +183,15 @@ export const SurveyScreen = () => {
         showFilter={true}
         showSearch={true}
         onFilterPress={() => {
-          console.log('Filter Pressed');
+          setShowSearch(false);
+          setShowFilter(prev => !prev);
         }}
         onProfilePress={() => {
           console.log('On Profile Pressed');
         }}
         onSearchPress={() => {
+          setShowFilter(false);
           setShowSearch(prev => !prev);
-          console.log('On Search Pressed');
         }}
       />
       <PatternBackground
@@ -167,20 +213,18 @@ export const SurveyScreen = () => {
             />
             <TextInput
               style={styles.searchInput}
-              placeholder="Search categories..."
+              placeholder="Search categories... (only active)"
               placeholderTextColor="#888"
               value={searchText}
               onChangeText={async val => {
                 setSearchText(val);
-
-                if (val.length > 1) {
-                  // Call your search utility
-                  const results = await SurveyUtils.searchSurveyCategory(val);
-                  console.log(val);
-                  setCategories(results ?? []);
-                } else {
-                  getCategories();
-                }
+                // if (val.length > 1) {
+                //   // Call your search utility
+                //   const results = await SurveyUtils.searchSurveyCategory(val);
+                //   setCategories(results ?? []);
+                // } else {
+                //   getCategories();
+                // }
               }}
               autoFocus
             />
@@ -191,12 +235,93 @@ export const SurveyScreen = () => {
                 color="#444"
                 style={styles.searchIcon}
                 onPress={() => {
-                  console.log('clear');
                   setSearchText('');
                   getCategories();
                 }}
               />
             )}
+          </View>
+        )}
+        {showFilter && (
+          <View style={styles.filterContainer}>
+            {/* Active Only Toggle */}
+            <TouchableOpacity
+              style={styles.filterOption}
+              onPress={() =>
+                setFilters(prev => ({ ...prev, activeOnly: !prev.activeOnly }))
+              }
+            >
+              <MaterialIcons
+                name={
+                  filters.activeOnly ? 'check-box' : 'check-box-outline-blank'
+                }
+                size={20}
+                color="#444"
+                style={styles.filterIcon}
+              />
+              <Text style={styles.filterText}>Show Active Only</Text>
+            </TouchableOpacity>
+
+            {/* Sort ASC / DESC */}
+            <TouchableOpacity
+              style={styles.filterOption}
+              onPress={() =>
+                setFilters(prev => ({
+                  ...prev,
+                  sortDirection: prev.sortDirection === 'asc' ? 'desc' : 'asc',
+                }))
+              }
+            >
+              <MaterialIcons
+                name={
+                  filters.sortDirection === 'asc'
+                    ? 'arrow-upward'
+                    : 'arrow-downward'
+                }
+                size={20}
+                color="#444"
+                style={styles.filterIcon}
+              />
+              <Text style={styles.filterText}>
+                Sort: {filters.sortDirection.toUpperCase()}
+              </Text>
+            </TouchableOpacity>
+
+            {/* Date Range (simplified input) */}
+            <Text style={{ fontWeight: '600', marginTop: 10 }}>Date Range</Text>
+            <TouchableOpacity
+              style={styles.filterOption}
+              onPress={() => {
+                /* open a DatePicker modal */
+              }}
+            >
+              <MaterialIcons
+                name="date-range"
+                size={20}
+                color="#444"
+                style={styles.filterIcon}
+              />
+              <Text style={styles.filterText}>
+                From:{' '}
+                {filters.startDate ? filters.startDate.toDateString() : 'Any'}
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.filterOption}
+              onPress={() => {
+                /* open a DatePicker modal */
+              }}
+            >
+              <MaterialIcons
+                name="date-range"
+                size={20}
+                color="#444"
+                style={styles.filterIcon}
+              />
+              <Text style={styles.filterText}>
+                To: {filters.endDate ? filters.endDate.toDateString() : 'Any'}
+              </Text>
+            </TouchableOpacity>
           </View>
         )}
         {loading ? (
@@ -205,7 +330,7 @@ export const SurveyScreen = () => {
           <View style={styles.screen}>
             <View style={styles.container}>
               <FlatList
-                data={categories}
+                data={searchResults ?? categories}
                 renderItem={renderCategory}
                 keyExtractor={item => item.id}
                 showsVerticalScrollIndicator={false}
@@ -337,5 +462,28 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 16,
     color: '#000',
+  },
+  filterContainer: {
+    backgroundColor: '#fff',
+    margin: 12,
+    padding: 12,
+    borderRadius: 8,
+    shadowColor: '#000',
+    shadowOpacity: 0.1,
+    shadowOffset: { width: 0, height: 2 },
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  filterOption: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 8,
+  },
+  filterIcon: {
+    marginRight: 8,
+  },
+  filterText: {
+    fontSize: 16,
+    color: '#333',
   },
 });
